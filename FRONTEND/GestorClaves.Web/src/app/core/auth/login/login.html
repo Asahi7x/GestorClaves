@@ -1,98 +1,62 @@
-<div class="unlock">
-  <section class="plate" [class.is-unlocking]="unlocking()" aria-hidden="true">
-    <p class="microtext plate-micro" aria-hidden="true">{{ 'GESTORCLAVES · BÓVEDA PERSONAL · '.repeat(12) }}</p>
-    <p class="plate-brand">GestorClaves</p>
-    <div class="plate-seal">
-      @if (unlocking()) {
-        <app-rosette [strands]="strands" [lobes]="9" [bands]="3" [size]="360" [weight]="1.1" [draw]="true" />
-      } @else {
-        <app-rosette [strands]="strands" [lobes]="9" [bands]="3" [size]="360" [weight]="0.9" />
+<app-auth-layout [drawing]="unlocking()">
+  <h1>Desbloquea tu bóveda</h1>
+  <p class="lead">Escribe tu correo y tu contraseña maestra.</p>
+
+  @if (notice()) {
+    <p class="alert alert-info" role="status">{{ notice() }}</p>
+  } @else if (demo) {
+    <p class="alert alert-info" role="note">
+      <span><strong>Modo demostración.</strong> Todo se cifra de verdad, pero se guarda solo en este navegador hasta que
+      conectes el servidor.</span>
+    </p>
+  }
+
+  <form class="form-stack" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-row">
+      <label for="email">Correo</label>
+      <input
+        id="email"
+        class="field"
+        type="email"
+        autocomplete="username"
+        inputmode="email"
+        formControlName="email"
+        [attr.aria-invalid]="invalid('email')"
+        [attr.aria-describedby]="invalid('email') ? 'email-error' : null"
+      />
+      @if (invalid('email')) {
+        <p class="error" id="email-error">
+          {{ form.controls.email.hasError('required') ? 'Escribe tu correo.' : 'Ese correo no parece válido. Revisa que tenga @ y dominio.' }}
+        </p>
       }
     </div>
-    <p class="plate-line">Cada línea de esta roseta será una de tus contraseñas.</p>
-    <p class="microtext plate-micro" aria-hidden="true">{{ 'BÓVEDA PERSONAL · GESTORCLAVES · '.repeat(12) }}</p>
-  </section>
 
-  <main class="panel">
-    <div class="panel-inner">
-      <h1>Desbloquea tu bóveda</h1>
-      <p class="lead">Escribe tu correo y tu contraseña maestra.</p>
-
-      <p class="demo" role="note">
-        <strong>Versión de demostración.</strong> Muestra datos de ejemplo. Todavía no hay cifrado ni servidor:
-        no guardes aquí contraseñas reales.
-      </p>
-
-      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-        <div class="row">
-          <label for="email">Correo</label>
-          <input
-            id="email"
-            class="field"
-            type="email"
-            autocomplete="username"
-            inputmode="email"
-            formControlName="email"
-            [attr.aria-invalid]="invalid('email')"
-            [attr.aria-describedby]="invalid('email') ? 'email-error' : null"
-          />
-          @if (invalid('email')) {
-            <p class="error" id="email-error">
-              {{ form.controls.email.hasError('required') ? 'Escribe tu correo.' : 'Ese correo no parece válido. Revisa que tenga @ y dominio.' }}
-            </p>
-          }
-        </div>
-
-        <div class="row">
-          <label for="password">Contraseña maestra</label>
-          <div class="secret">
-            <input
-              id="password"
-              class="field data"
-              [type]="showPassword() ? 'text' : 'password'"
-              autocomplete="current-password"
-              formControlName="password"
-              [attr.aria-invalid]="invalid('password')"
-              [attr.aria-describedby]="invalid('password') ? 'password-error' : null"
-            />
-            <button
-              type="button"
-              class="reveal"
-              (click)="showPassword.set(!showPassword())"
-              [attr.aria-pressed]="showPassword()"
-              [attr.aria-label]="showPassword() ? 'Ocultar contraseña maestra' : 'Mostrar contraseña maestra'"
-            >
-              <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" />
-            </button>
-          </div>
-          @if (invalid('password')) {
-            <p class="error" id="password-error">Escribe tu contraseña maestra.</p>
-          }
-        </div>
-
-        <button type="submit" class="btn btn-primary submit" [disabled]="unlocking()">
-          <app-icon name="lock" [size]="18" />
-          {{ unlocking() ? 'Desbloqueando…' : 'Desbloquear' }}
-        </button>
-      </form>
-
-      <div class="recovery">
-        <button
-          type="button"
-          class="link"
-          (click)="showRecovery.set(!showRecovery())"
-          [attr.aria-expanded]="showRecovery()"
-          aria-controls="recovery-text"
-        >
-          ¿Olvidaste tu contraseña maestra?
-        </button>
-        @if (showRecovery()) {
-          <p id="recovery-text" class="recovery-text">
-            Nadie puede ver ni restablecer tu contraseña maestra, ni siquiera el servidor. Podrás recuperar el acceso con el
-            código de recuperación que guardaste al crear tu cuenta. Esta función aún no está disponible en la demostración.
-          </p>
-        }
-      </div>
+    <div class="form-row">
+      <label for="password">Contraseña maestra</label>
+      <app-secret-input
+        inputId="password"
+        what="contraseña maestra"
+        formControlName="password"
+        [invalid]="invalid('password')"
+        [describedBy]="invalid('password') ? 'password-error' : ''"
+      />
+      @if (invalid('password')) {
+        <p class="error" id="password-error">Escribe tu contraseña maestra.</p>
+      }
     </div>
-  </main>
-</div>
+
+    @if (error()) {
+      <p class="alert" role="alert"><app-icon name="alert" [size]="18" /> {{ error() }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary submit" [disabled]="busy()">
+      <app-icon name="lock" [size]="18" />
+      {{ unlocking() ? 'Abriendo…' : busy() ? 'Verificando…' : 'Desbloquear' }}
+    </button>
+  </form>
+
+  <p class="switch">
+    <a class="text-link" routerLink="/recuperar">¿Olvidaste tu contraseña maestra?</a>
+  </p>
+  <p class="switch">¿Aún no tienes bóveda? <a class="text-link" routerLink="/registro">Crear cuenta</a></p>
+</app-auth-layout>

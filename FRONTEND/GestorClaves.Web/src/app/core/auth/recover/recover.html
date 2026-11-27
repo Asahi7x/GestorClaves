@@ -1,0 +1,71 @@
+<app-auth-layout caption="El código de recuperación abre una segunda copia de la llave de tu bóveda. Tus datos no se pierden.">
+  @if (!newCode()) {
+    <h1>Recupera el acceso</h1>
+    <p class="lead">Usa el código de recuperación que guardaste al crear tu cuenta y elige una contraseña maestra nueva.</p>
+
+    <form class="form-stack" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-row">
+        <label for="rc-email">Correo</label>
+        <input id="rc-email" class="field" type="email" autocomplete="username" inputmode="email" formControlName="email"
+          [attr.aria-invalid]="invalid('email')" [attr.aria-describedby]="invalid('email') ? 'rc-email-err' : null" />
+        @if (invalid('email')) {
+          <p class="error" id="rc-email-err">Escribe el correo de tu cuenta.</p>
+        }
+      </div>
+
+      <div class="form-row">
+        <label for="rc-code">Código de recuperación</label>
+        <input id="rc-code" class="field data code-input" autocomplete="off" autocapitalize="characters" spellcheck="false"
+          placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" formControlName="code"
+          [attr.aria-invalid]="invalid('code')" [attr.aria-describedby]="invalid('code') ? 'rc-code-err' : 'rc-code-hint'" />
+        @if (invalid('code')) {
+          <p class="error" id="rc-code-err">
+            {{ form.controls.code.hasError('required') ? 'Escribe tu código de recuperación.' : 'El código tiene 32 caracteres. Revisa que esté completo.' }}
+          </p>
+        } @else {
+          <p class="hint" id="rc-code-hint">No importan los guiones ni las mayúsculas.</p>
+        }
+      </div>
+
+      <div class="form-row">
+        <label for="rc-password">Contraseña maestra nueva</label>
+        <app-secret-input inputId="rc-password" what="contraseña maestra nueva" autocomplete="new-password" formControlName="password"
+          [invalid]="invalid('password')" describedBy="rc-password-meter" />
+        <app-strength-meter id="rc-password-meter" [password]="password()" [minBits]="minBits" requirement="necesita al menos 60 bits" />
+        @if (invalid('password')) {
+          <p class="error">
+            {{ form.controls.password.hasError('required') ? 'Escribe una contraseña maestra nueva.' : 'Todavía es fácil de adivinar. Alárgala o agrega palabras.' }}
+          </p>
+        }
+      </div>
+
+      <div class="form-row">
+        <label for="rc-confirm">Repite la contraseña nueva</label>
+        <app-secret-input inputId="rc-confirm" what="confirmación" autocomplete="new-password" formControlName="confirm"
+          [invalid]="invalid('confirm')" [describedBy]="invalid('confirm') ? 'rc-confirm-err' : ''" />
+        @if (invalid('confirm')) {
+          <p class="error" id="rc-confirm-err">
+            {{ form.controls.confirm.hasError('required') ? 'Repite la contraseña nueva.' : 'No coincide con la anterior.' }}
+          </p>
+        }
+      </div>
+
+      @if (error()) {
+        <p class="alert" role="alert"><app-icon name="alert" [size]="18" /> {{ error() }}</p>
+      }
+
+      <button type="submit" class="btn btn-primary submit" [disabled]="busy()">
+        <app-icon name="key" [size]="18" /> {{ busy() ? 'Recuperando…' : 'Recuperar mi bóveda' }}
+      </button>
+    </form>
+
+    <p class="switch"><a class="text-link" routerLink="/">Volver a desbloquear</a></p>
+  } @else {
+    <h1>Listo. Guarda tu código nuevo</h1>
+    <p class="lead">El código que usaste ya no funciona. Este lo reemplaza.</p>
+    <app-recovery-code [code]="newCode()" [(saved)]="saved" />
+    <button type="button" class="btn btn-primary submit" [disabled]="!saved()" (click)="finish()">
+      Ir a mi bóveda <app-icon name="chevron" [size]="18" />
+    </button>
+  }
+</app-auth-layout>

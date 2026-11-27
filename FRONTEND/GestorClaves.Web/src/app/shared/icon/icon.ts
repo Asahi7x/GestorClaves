@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-export type IconName = 'copy' | 'check' | 'eye' | 'eye-off' | 'lock' | 'search' | 'plus' | 'vault' | 'pulse' | 'dice' | 'list' | 'gear' | 'chevron' | 'close' | 'user' | 'link';
+export type IconName = 'copy' | 'check' | 'eye' | 'eye-off' | 'lock' | 'search' | 'plus' | 'vault' | 'pulse' | 'dice' | 'list' | 'gear' | 'chevron' | 'close' | 'user' | 'link'
+  | 'edit' | 'trash' | 'download' | 'shield' | 'refresh' | 'key' | 'arrow-left' | 'alert' | 'external' | 'clock' | 'logout';
 
 /** Authored 24px icons, 1.6 stroke, round caps. */
 const PATHS: Record<IconName, string> = {
@@ -20,6 +21,17 @@ const PATHS: Record<IconName, string> = {
   close: 'M6 6l12 12M18 6L6 18',
   user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20a7.5 7.5 0 0115 0',
   link: 'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  download: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  shield: 'M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6zM9 12l2 2 4-4',
+  refresh: 'M20 11a8 8 0 00-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0014.3 4.9L20 16M20 20v-4h-4',
+  key: 'M14 10a4 4 0 10-1.2 2.9L20 20M17 17l2-2M15 15l1.5-1.5',
+  'arrow-left': 'M19 12H5M11 6l-6 6 6 6',
+  alert: 'M12 4l9 16H3zM12 10v4M12 17h.01',
+  external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+  clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',
+  logout: 'M15 4h5v16h-5M10 8l-4 4 4 4M6 12h10',
 };
 
 @Component({

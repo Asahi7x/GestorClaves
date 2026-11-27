@@ -1,0 +1,51 @@
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="app">
+  <aside class="rail" aria-label="Navegación principal">
+    <p class="brand">GestorClaves</p>
+    <p class="microtext rail-micro" aria-hidden="true">{{ micro }}</p>
+    <nav>
+      <ul class="nav">
+        @for (item of nav; track item.path) {
+          <li>
+            <a class="nav-item" [routerLink]="item.path" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+              <app-icon [name]="item.icon" /> {{ item.label }}
+              @if (item.path === '/boveda') {
+                <span class="nav-count data">{{ vault.credentials().length }}</span>
+              } @else if (item.path === '/salud' && vault.needsAttention()) {
+                <span class="nav-count nav-alert data" [attr.aria-label]="vault.needsAttention() + ' por arreglar'">{{ vault.needsAttention() }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <div class="autolock">
+      <p class="account" [title]="session.email()">{{ session.email() }}</p>
+      <p>Se bloquea en <span class="count">{{ countdown() }}</span> sin actividad.</p>
+      <button type="button" class="lock-btn" (click)="lock()">
+        <app-icon name="lock" [size]="18" /> Bloquear ahora
+      </button>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <p class="brand">GestorClaves</p>
+    <button type="button" class="lock-btn" (click)="lock()">
+      <app-icon name="lock" [size]="18" /> Bloquear
+    </button>
+  </header>
+
+  <main class="main" id="contenido" tabindex="-1">
+    <router-outlet />
+  </main>
+
+  <nav class="bottombar" aria-label="Navegación principal">
+    @for (item of nav; track item.path) {
+      <a class="tab" [routerLink]="item.path" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+        <app-icon [name]="item.icon" /> {{ item.label }}
+      </a>
+    }
+  </nav>
+
+  <p class="sr-only" aria-live="polite">{{ clipboard.announcement() }}</p>
+</div>

@@ -1,48 +1,66 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { VaultStore } from '../../vault/vault.store';
-import { Rosette } from '../../../shared/rosette/rosette';
+import { Router, RouterLink } from '@angular/router';
+import { API_CONFIG } from '../../api/api.config';
+import { errorMessage } from '../../api/error-messages';
 import { Icon } from '../../../shared/icon/icon';
-import { Tone } from '../../vault/vault.models';
+import { SecretInput } from '../../../shared/secret-input/secret-input';
+import { AuthLayout } from '../auth-layout/auth-layout';
+import { SessionService } from '../session.service';
 
-const UNLOCK_ANIMATION_MS = 1250;
+const UNLOCK_ANIMATION_MS = 1100;
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, Rosette, Icon],
+  imports: [ReactiveFormsModule, RouterLink, AuthLayout, Icon, SecretInput],
   templateUrl: './login.html',
-  styleUrl: './login.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Login {
   private readonly fb = inject(FormBuilder);
   private readonly router = inject(Router);
-  private readonly vault = inject(VaultStore);
+  private readonly session = inject(SessionService);
+  protected readonly demo = inject(API_CONFIG).mode === 'demo';
 
   protected readonly form = this.fb.nonNullable.group({
-    email: ['', [Validators.required, Validators.email]],
+    email: [this.session.email(), [Validators.required, Validators.email]],
     password: ['', [Validators.required]],
   });
 
   protected readonly submitted = signal(false);
-  protected readonly showPassword = signal(false);
-  protected readonly showRecovery = signal(false);
+  protected readonly busy = signal(false);
   protected readonly unlocking = signal(false);
-  protected readonly strands: Tone[] = Array.from({ length: 12 }, () => 'ok');
+  protected readonly error = signal('');
+  protected readonly notice = computed(() => {
+    switch (this.session.lockReason()) {
+      case 'inactividad':
+        return 'La bóveda se bloqueó por inactividad. Desbloquéala para seguir.';
+      case 'sesion':
+        return 'Tu sesión terminó. Desbloquea la bóveda otra vez.';
+      default:
+        return '';
+    }
+  });
 
   protected invalid(name: 'email' | 'password'): boolean {
     return this.submitted() && this.form.controls[name].invalid;
   }
 
-  protected onSubmit(): void {
+  protected async onSubmit(): Promise<void> {
     this.submitted.set(true);
-    if (this.form.invalid || this.unlocking()) return;
-
-    this.vault.unlock();
-    this.form.reset();
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
+    this.error.set('');
+    if (this.form.invalid || this.busy()) return;
+    const { email, password } = this.form.getRawValue();
+    this.busy.set(true);
+    try {
+      await this.session.login(email, password);
+    } catch (err) {
+      this.error.set(errorMessage(err));
+      this.busy.set(false);
+      return;
+    }
+    this.form.controls.password.reset('');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.router.navigate(['/boveda']);
       return;
     }

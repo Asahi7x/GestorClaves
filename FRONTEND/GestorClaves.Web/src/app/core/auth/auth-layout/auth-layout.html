@@ -1,0 +1,21 @@
+<div class="unlock">
+  <section class="plate" [class.is-unlocking]="drawing()" aria-hidden="true">
+    <p class="microtext plate-micro">{{ micro }}</p>
+    <p class="plate-brand">GestorClaves</p>
+    <div class="plate-seal">
+      @if (drawing()) {
+        <app-rosette [strands]="strands" [lobes]="9" [bands]="3" [size]="360" [weight]="1.1" [draw]="true" />
+      } @else {
+        <app-rosette [strands]="strands" [lobes]="9" [bands]="3" [size]="360" [weight]="0.9" />
+      }
+    </div>
+    <p class="plate-line">{{ caption() }}</p>
+    <p class="microtext plate-micro">{{ microAlt }}</p>
+  </section>
+
+  <main class="panel-side">
+    <div class="panel-inner">
+      <ng-content />
+    </div>
+  </main>
+</div>

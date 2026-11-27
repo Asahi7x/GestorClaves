@@ -1,0 +1,69 @@
+<app-auth-layout caption="Tu contraseña maestra cifra todo en este dispositivo. El servidor solo guarda texto cifrado.">
+  @if (!code()) {
+    <h1>Crea tu bóveda</h1>
+    <p class="lead">Elige una contraseña maestra larga. Es la única que tendrás que recordar.</p>
+
+    <form class="form-stack" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-row">
+        <label for="r-email">Correo</label>
+        <input id="r-email" class="field" type="email" autocomplete="username" inputmode="email" formControlName="email"
+          [attr.aria-invalid]="invalid('email')" [attr.aria-describedby]="invalid('email') ? 'r-email-err' : null" />
+        @if (invalid('email')) {
+          <p class="error" id="r-email-err">
+            {{ form.controls.email.hasError('required') ? 'Escribe tu correo.' : 'Ese correo no parece válido. Revisa que tenga @ y dominio.' }}
+          </p>
+        }
+      </div>
+
+      <div class="form-row">
+        <label for="r-password">Contraseña maestra</label>
+        <app-secret-input inputId="r-password" what="contraseña maestra" autocomplete="new-password" formControlName="password"
+          [invalid]="invalid('password')" describedBy="r-password-meter" />
+        <app-strength-meter id="r-password-meter" [password]="password()" [minBits]="minBits"
+          requirement="necesita al menos 60 bits" emptyText="Usa 4 o más palabras, o 14 caracteres variados." />
+        @if (invalid('password')) {
+          <p class="error">
+            {{ form.controls.password.hasError('required') ? 'Escribe una contraseña maestra.' : 'Todavía es fácil de adivinar. Alárgala o agrega palabras.' }}
+          </p>
+        }
+      </div>
+
+      <div class="form-row">
+        <label for="r-confirm">Repite la contraseña maestra</label>
+        <app-secret-input inputId="r-confirm" what="confirmación" autocomplete="new-password" formControlName="confirm"
+          [invalid]="invalid('confirm')" [describedBy]="invalid('confirm') ? 'r-confirm-err' : ''" />
+        @if (invalid('confirm')) {
+          <p class="error" id="r-confirm-err">
+            {{ form.controls.confirm.hasError('required') ? 'Repite la contraseña maestra.' : 'No coincide con la anterior.' }}
+          </p>
+        }
+      </div>
+
+      <label class="check">
+        <input type="checkbox" formControlName="understood" [attr.aria-invalid]="invalid('understood')" />
+        <span>Entiendo que nadie puede ver ni restablecer mi contraseña maestra. Si la olvido, solo podré entrar con mi código
+          de recuperación.</span>
+      </label>
+      @if (invalid('understood')) {
+        <p class="error">Confirma que lo entiendes para continuar.</p>
+      }
+
+      @if (error()) {
+        <p class="alert" role="alert"><app-icon name="alert" [size]="18" /> {{ error() }}</p>
+      }
+
+      <button type="submit" class="btn btn-primary submit" [disabled]="busy()">
+        <app-icon name="shield" [size]="18" /> {{ busy() ? 'Cifrando tu bóveda…' : 'Crear bóveda' }}
+      </button>
+    </form>
+
+    <p class="switch">¿Ya tienes una? <a class="text-link" routerLink="/">Desbloquear</a></p>
+  } @else {
+    <h1>Guarda tu código de recuperación</h1>
+    <p class="lead">Tu bóveda está lista. Este código es tu llave de repuesto.</p>
+    <app-recovery-code [code]="code()" [(saved)]="saved" />
+    <button type="button" class="btn btn-primary submit" [disabled]="!saved()" (click)="finish()">
+      Ir a mi bóveda <app-icon name="chevron" [size]="18" />
+    </button>
+  }
+</app-auth-layout>
