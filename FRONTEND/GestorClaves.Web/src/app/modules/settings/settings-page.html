@@ -1,0 +1,140 @@
+<div class="page">
+  <header class="page-head">
+    <h1>Ajustes</h1>
+    <p class="page-lead">Cuenta <strong>{{ session.email() }}</strong>.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="s-lock">
+    <h2 class="panel-title" id="s-lock">Bloqueo y portapapeles</h2>
+    <p class="panel-lead">Cuánto esperar antes de proteger tus datos si te alejas.</p>
+    <form class="two-col" [formGroup]="prefs" (ngSubmit)="savePrefs()">
+      <div class="form-row">
+        <label for="s-autolock">Bloquear tras inactividad</label>
+        <select id="s-autolock" class="field" formControlName="autoLockMinutes">
+          @for (m of lockOptions; track m) {
+            <option [ngValue]="m">{{ m }} {{ m === 1 ? 'minuto' : 'minutos' }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="s-clip">Borrar el portapapeles después de</label>
+        <select id="s-clip" class="field" formControlName="clipboardClearSeconds">
+          @for (s of clipboardOptions; track s) {
+            <option [ngValue]="s">{{ s }} segundos</option>
+          }
+        </select>
+      </div>
+      <div class="form-actions wide">
+        @if (prefsStatus(); as st) {
+          <p [class]="st.kind === 'ok' ? 'alert alert-ok' : 'alert'" role="status">{{ st.text }}</p>
+        }
+        <button type="submit" class="btn btn-primary" [disabled]="prefsBusy()">{{ prefsBusy() ? 'Guardando…' : 'Guardar' }}</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="s-pw">
+    <h2 class="panel-title" id="s-pw">Contraseña maestra</h2>
+    <p class="panel-lead">Al cambiarla se vuelve a cifrar la llave de tu bóveda. Tus credenciales no cambian.</p>
+    <form class="form-stack narrow" [formGroup]="pw" (ngSubmit)="changePassword()" novalidate>
+      <div class="form-row">
+        <label for="s-current">Contraseña maestra actual</label>
+        <app-secret-input inputId="s-current" what="contraseña actual" formControlName="current" [invalid]="pwInvalid('current')" />
+        @if (pwInvalid('current')) { <p class="error">Escribe tu contraseña maestra actual.</p> }
+      </div>
+      <div class="form-row">
+        <label for="s-next">Contraseña maestra nueva</label>
+        <app-secret-input inputId="s-next" what="contraseña nueva" autocomplete="new-password" formControlName="next"
+          [invalid]="pwInvalid('next')" describedBy="s-next-meter" />
+        <app-strength-meter id="s-next-meter" [password]="nextValue()" [minBits]="minBits" requirement="necesita al menos 60 bits" />
+        @if (pwInvalid('next')) {
+          <p class="error">{{ pw.controls.next.hasError('required') ? 'Escribe la contraseña nueva.' : 'Todavía es fácil de adivinar. Alárgala o agrega palabras.' }}</p>
+        }
+      </div>
+      <div class="form-row">
+        <label for="s-confirm">Repite la contraseña nueva</label>
+        <app-secret-input inputId="s-confirm" what="confirmación" autocomplete="new-password" formControlName="confirm" [invalid]="pwInvalid('confirm')" />
+        @if (pwInvalid('confirm')) {
+          <p class="error">{{ pw.controls.confirm.hasError('required') ? 'Repite la contraseña nueva.' : 'No coincide con la nueva.' }}</p>
+        }
+      </div>
+      @if (pwStatus(); as st) {
+        <p [class]="st.kind === 'ok' ? 'alert alert-ok' : 'alert'" [attr.role]="st.kind === 'ok' ? 'status' : 'alert'">{{ st.text }}</p>
+      }
+      <div class="form-actions start">
+        <button type="submit" class="btn btn-primary" [disabled]="pwBusy()">
+          <app-icon name="key" [size]="18" /> {{ pwBusy() ? 'Cifrando de nuevo…' : 'Cambiar contraseña maestra' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="s-rc">
+    <h2 class="panel-title" id="s-rc">Código de recuperación</h2>
+    @if (newCode()) {
+      <p class="panel-lead">Tu código anterior ya no funciona. Guarda este.</p>
+      <div class="narrow">
+        <app-recovery-code [code]="newCode()" [email]="session.email()" [(saved)]="codeSaved" />
+        <div class="form-actions start top">
+          <button type="button" class="btn btn-primary" [disabled]="!codeSaved()" (click)="doneWithCode()">Listo</button>
+        </div>
+      </div>
+    } @else {
+      <p class="panel-lead">¿Perdiste el código o crees que alguien lo vio? Genera uno nuevo: el anterior dejará de funcionar.</p>
+      <form class="form-stack narrow" [formGroup]="rc" (ngSubmit)="rotateCode()" novalidate>
+        <div class="form-row">
+          <label for="s-rc-pw">Confirma con tu contraseña maestra</label>
+          <app-secret-input inputId="s-rc-pw" what="contraseña maestra" formControlName="password" [invalid]="rcSubmitted() && rc.invalid" />
+          @if (rcSubmitted() && rc.invalid) { <p class="error">Escribe tu contraseña maestra.</p> }
+        </div>
+        @if (rcError()) { <p class="alert" role="alert">{{ rcError() }}</p> }
+        <div class="form-actions start">
+          <button type="submit" class="btn btn-ghost" [disabled]="rcBusy()">
+            <app-icon name="refresh" [size]="18" /> {{ rcBusy() ? 'Generando…' : 'Generar código nuevo' }}
+          </button>
+        </div>
+      </form>
+    }
+  </section>
+
+  <section class="panel" aria-labelledby="s-crypto">
+    <h2 class="panel-title" id="s-crypto">Cómo se protegen tus datos</h2>
+    <dl class="facts">
+      <div><dt>Derivación de la clave</dt><dd>Argon2id · <span class="data">{{ kdf.memoryKiB / 1024 }}</span> MiB · <span class="data">{{ kdf.iterations }}</span> iteraciones</dd></div>
+      <div><dt>Cifrado de cada credencial</dt><dd>AES-256-GCM, en este navegador</dd></div>
+      <div><dt>Qué guarda el servidor</dt><dd>Solo texto cifrado y fechas. Nunca tu contraseña maestra.</dd></div>
+      <div><dt>Conexión</dt><dd>{{ apiMode === 'demo' ? 'Modo demostración: guardado solo en este navegador' : 'Servidor GestorClaves' }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="panel danger" aria-labelledby="s-del">
+    <h2 class="panel-title" id="s-del">Eliminar cuenta</h2>
+    <p class="panel-lead">Borra tu bóveda y todas tus credenciales de forma permanente. No se puede deshacer.</p>
+    @if (!delOpen()) {
+      <button type="button" class="btn btn-ghost danger-btn" (click)="delOpen.set(true)">
+        <app-icon name="trash" [size]="18" /> Eliminar mi cuenta…
+      </button>
+    } @else {
+      <form class="form-stack narrow" [formGroup]="del" (ngSubmit)="deleteAccount()" novalidate>
+        <div class="form-row">
+          <label for="s-del-email">Escribe tu correo para confirmar</label>
+          <input id="s-del-email" class="field" autocomplete="off" formControlName="email" [placeholder]="session.email()"
+            [attr.aria-invalid]="delInvalid('email')" [attr.aria-describedby]="delInvalid('email') ? 's-del-email-err' : null" />
+          @if (delInvalid('email')) { <p class="error" id="s-del-email-err">Escribe exactamente {{ session.email() }}.</p> }
+        </div>
+        <div class="form-row">
+          <label for="s-del-pw">Contraseña maestra</label>
+          <app-secret-input inputId="s-del-pw" what="contraseña maestra" formControlName="password" [invalid]="delInvalid('password')" />
+          @if (delInvalid('password')) { <p class="error">Escribe tu contraseña maestra.</p> }
+        </div>
+        @if (delError()) { <p class="alert" role="alert">{{ delError() }}</p> }
+        <div class="form-actions start">
+          <button type="button" class="btn btn-ghost" (click)="delOpen.set(false); del.reset(); delSubmitted.set(false)">Cancelar</button>
+          <button type="submit" class="btn btn-danger" [disabled]="delBusy()">
+            <app-icon name="trash" [size]="18" /> {{ delBusy() ? 'Eliminando…' : 'Eliminar para siempre' }}
+          </button>
+        </div>
+      </form>
+    }
+  </section>
+</div>
