@@ -1,62 +1,98 @@
-<div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
-  <div class="sm:mx-auto sm:w-full sm:max-w-sm">
-    <img
-      src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
-      alt="Your Company"
-      class="mx-auto h-10 w-auto"
-    />
-    <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900">
-      Sign in to your account
-    </h2>
-  </div>
+<div class="unlock">
+  <section class="plate" [class.is-unlocking]="unlocking()" aria-hidden="true">
+    <p class="microtext plate-micro" aria-hidden="true">{{ 'GESTORCLAVES · BÓVEDA PERSONAL · '.repeat(12) }}</p>
+    <p class="plate-brand">GestorClaves</p>
+    <div class="plate-seal">
+      @if (unlocking()) {
+        <app-rosette [strands]="strands" [lobes]="9" [bands]="3" [size]="360" [weight]="1.1" [draw]="true" />
+      } @else {
+        <app-rosette [strands]="strands" [lobes]="9" [bands]="3" [size]="360" [weight]="0.9" />
+      }
+    </div>
+    <p class="plate-line">Cada línea de esta roseta será una de tus contraseñas.</p>
+    <p class="microtext plate-micro" aria-hidden="true">{{ 'BÓVEDA PERSONAL · GESTORCLAVES · '.repeat(12) }}</p>
+  </section>
 
-  <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
-    <form method="POST" class="space-y-6" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-      <div>
-        <label for="email" class="block text-sm/6 font-medium text-gray-900">Email address</label>
-        <div class="mt-2">
+  <main class="panel">
+    <div class="panel-inner">
+      <h1>Desbloquea tu bóveda</h1>
+      <p class="lead">Escribe tu correo y tu contraseña maestra.</p>
+
+      <p class="demo" role="note">
+        <strong>Versión de demostración.</strong> Muestra datos de ejemplo. Todavía no hay cifrado ni servidor:
+        no guardes aquí contraseñas reales.
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="row">
+          <label for="email">Correo</label>
           <input
             id="email"
+            class="field"
             type="email"
-            name="email"
-            required
-            autocomplete="email"
+            autocomplete="username"
+            inputmode="email"
             formControlName="email"
-            class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
+            [attr.aria-invalid]="invalid('email')"
+            [attr.aria-describedby]="invalid('email') ? 'email-error' : null"
           />
+          @if (invalid('email')) {
+            <p class="error" id="email-error">
+              {{ form.controls.email.hasError('required') ? 'Escribe tu correo.' : 'Ese correo no parece válido. Revisa que tenga @ y dominio.' }}
+            </p>
+          }
         </div>
-      </div>
 
-      <div>
-        <div class="flex items-center justify-between">
-          <label for="password" class="block text-sm/6 font-medium text-gray-900">Password</label>
-          <div class="text-sm">
-            <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500"
-              >Forgot password?</a
+        <div class="row">
+          <label for="password">Contraseña maestra</label>
+          <div class="secret">
+            <input
+              id="password"
+              class="field data"
+              [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="current-password"
+              formControlName="password"
+              [attr.aria-invalid]="invalid('password')"
+              [attr.aria-describedby]="invalid('password') ? 'password-error' : null"
+            />
+            <button
+              type="button"
+              class="reveal"
+              (click)="showPassword.set(!showPassword())"
+              [attr.aria-pressed]="showPassword()"
+              [attr.aria-label]="showPassword() ? 'Ocultar contraseña maestra' : 'Mostrar contraseña maestra'"
             >
+              <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" />
+            </button>
           </div>
+          @if (invalid('password')) {
+            <p class="error" id="password-error">Escribe tu contraseña maestra.</p>
+          }
         </div>
-        <div class="mt-2">
-          <input
-            id="password"
-            type="password"
-            name="password"
-            required
-            formControlName="password"
-            autocomplete="current-password"
-            class="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6"
-          />
-        </div>
-      </div>
 
-      <div>
-        <button
-          type="submit"
-          class="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-        >
-          Sign in
+        <button type="submit" class="btn btn-primary submit" [disabled]="unlocking()">
+          <app-icon name="lock" [size]="18" />
+          {{ unlocking() ? 'Desbloqueando…' : 'Desbloquear' }}
         </button>
+      </form>
+
+      <div class="recovery">
+        <button
+          type="button"
+          class="link"
+          (click)="showRecovery.set(!showRecovery())"
+          [attr.aria-expanded]="showRecovery()"
+          aria-controls="recovery-text"
+        >
+          ¿Olvidaste tu contraseña maestra?
+        </button>
+        @if (showRecovery()) {
+          <p id="recovery-text" class="recovery-text">
+            Nadie puede ver ni restablecer tu contraseña maestra, ni siquiera el servidor. Podrás recuperar el acceso con el
+            código de recuperación que guardaste al crear tu cuenta. Esta función aún no está disponible en la demostración.
+          </p>
+        }
       </div>
-    </form>
-  </div>
+    </div>
+  </main>
 </div>

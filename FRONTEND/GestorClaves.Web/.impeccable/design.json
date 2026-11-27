@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T15:00:33.359Z",
+  "title": "Design System: GestorClaves",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Security Paper",
+        "canonical": "#e9eee6",
+        "tonalRamp": [
+          "#0a0c09",
+          "#232521",
+          "#3e413c",
+          "#5b5f59",
+          "#7e827b",
+          "#a2a6a0",
+          "#c9cbc7",
+          "#edefec"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Work Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#cfd9d1",
+        "tonalRamp": [
+          "#090c0a",
+          "#212522",
+          "#3b423d",
+          "#58605a",
+          "#7a837c",
+          "#9fa7a1",
+          "#c6ccc7",
+          "#ebf0ec"
+        ]
+      },
+      "hairline-soft": {
+        "role": "neutral",
+        "displayName": "Soft Hairline",
+        "canonical": "#e6ece6",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222522",
+          "#3d413d",
+          "#5a5f5a",
+          "#7d827d",
+          "#a2a6a2",
+          "#c8ccc8",
+          "#edefed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1f24",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3d4044",
+          "#5a5e63",
+          "#7d8086",
+          "#a2a5aa",
+          "#c8cbcf",
+          "#edeef2"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4a544d",
+        "tonalRamp": [
+          "#090c0a",
+          "#202622",
+          "#3b423d",
+          "#57605a",
+          "#79837c",
+          "#9ea7a1",
+          "#c6cdc8",
+          "#ebf0ec"
+        ]
+      },
+      "muted-glyph": {
+        "role": "neutral",
+        "displayName": "Muted Glyph",
+        "canonical": "#7a857d",
+        "tonalRamp": [
+          "#090c0a",
+          "#202622",
+          "#3b423d",
+          "#57605a",
+          "#79837c",
+          "#9ea7a1",
+          "#c5cdc7",
+          "#ebf0ec"
+        ]
+      },
+      "intaglio": {
+        "role": "primary",
+        "displayName": "Intaglio Green",
+        "canonical": "#0f3b3a",
+        "tonalRamp": [
+          "#020e0e",
+          "#122828",
+          "#284645",
+          "#406564",
+          "#618987",
+          "#8bacab",
+          "#b6d1cf",
+          "#dff3f2"
+        ]
+      },
+      "intaglio-hi": {
+        "role": "primary",
+        "displayName": "Intaglio Green Lifted",
+        "canonical": "#17504e",
+        "tonalRamp": [
+          "#000f0e",
+          "#0c2928",
+          "#214745",
+          "#376765",
+          "#598b88",
+          "#85aeab",
+          "#b1d2d0",
+          "#dbf5f3"
+        ]
+      },
+      "intaglio-line": {
+        "role": "primary",
+        "displayName": "Plate Line Green",
+        "canonical": "#4f8a80",
+        "tonalRamp": [
+          "#000f0c",
+          "#092a25",
+          "#1e4842",
+          "#346860",
+          "#568c83",
+          "#83afa7",
+          "#b0d3cc",
+          "#daf5f0"
+        ]
+      },
+      "rail-rule": {
+        "role": "neutral",
+        "displayName": "Rail Rule",
+        "canonical": "#2c6660",
+        "tonalRamp": [
+          "#000f0d",
+          "#0a2a27",
+          "#1f4843",
+          "#356862",
+          "#578c85",
+          "#83afa9",
+          "#b0d3ce",
+          "#dbf5f1"
+        ]
+      },
+      "rail-border": {
+        "role": "neutral",
+        "displayName": "Rail Border",
+        "canonical": "#3d7a72",
+        "tonalRamp": [
+          "#000f0d",
+          "#082a26",
+          "#1d4843",
+          "#336961",
+          "#548c84",
+          "#82afa8",
+          "#afd3cd",
+          "#daf5f1"
+        ]
+      },
+      "plate-microtext": {
+        "role": "neutral",
+        "displayName": "Plate Microtext",
+        "canonical": "#8fb5ab",
+        "tonalRamp": [
+          "#050d0b",
+          "#172724",
+          "#2f4540",
+          "#49655e",
+          "#6a8a82",
+          "#8fb0a8",
+          "#b9d4cd",
+          "#e2f5f0"
+        ]
+      },
+      "on-intaglio": {
+        "role": "neutral",
+        "displayName": "On-plate Text",
+        "canonical": "#e4efea",
+        "tonalRamp": [
+          "#090c0b",
+          "#202523",
+          "#3b423f",
+          "#57605c",
+          "#79837f",
+          "#9fa7a3",
+          "#c6ccc9",
+          "#ebf0ed"
+        ]
+      },
+      "on-intaglio-soft": {
+        "role": "neutral",
+        "displayName": "On-plate Text Soft",
+        "canonical": "#a9c7bf",
+        "tonalRamp": [
+          "#050d0b",
+          "#192724",
+          "#314440",
+          "#4b645d",
+          "#6c8780",
+          "#94aaa4",
+          "#bdcfca",
+          "#e4f2ee"
+        ]
+      },
+      "active": {
+        "role": "neutral",
+        "displayName": "Open Row",
+        "canonical": "#dbe9e4",
+        "tonalRamp": [
+          "#080c0b",
+          "#1f2623",
+          "#39423f",
+          "#56605d",
+          "#78837f",
+          "#9da7a4",
+          "#c4cdca",
+          "#eaf0ee"
+        ]
+      },
+      "burgundy": {
+        "role": "secondary",
+        "displayName": "Security Burgundy",
+        "canonical": "#b23a48",
+        "tonalRamp": [
+          "#210002",
+          "#470712",
+          "#711c28",
+          "#9d333f",
+          "#c7565f",
+          "#e58489",
+          "#ffb2b4",
+          "#ffdcdd"
+        ]
+      },
+      "burgundy-ink": {
+        "role": "secondary",
+        "displayName": "Burgundy Ink",
+        "canonical": "#8f2533",
+        "tonalRamp": [
+          "#1f0003",
+          "#440c14",
+          "#6d222a",
+          "#983942",
+          "#c25c62",
+          "#e0888b",
+          "#fdb5b6",
+          "#ffdede"
+        ]
+      },
+      "burgundy-tint": {
+        "role": "secondary",
+        "displayName": "Burgundy Tint",
+        "canonical": "#f7e6e8",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#292223",
+          "#473d3e",
+          "#675a5b",
+          "#8a7c7e",
+          "#ada1a2",
+          "#d2c8c9",
+          "#f4eced"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Seal Gold",
+        "canonical": "#c9a227",
+        "tonalRamp": [
+          "#150800",
+          "#342000",
+          "#553b00",
+          "#795800",
+          "#9e7b00",
+          "#bfa151",
+          "#e0c98b",
+          "#ffedbf"
+        ]
+      },
+      "gold-ink": {
+        "role": "secondary",
+        "displayName": "Gold Ink",
+        "canonical": "#6f5708",
+        "tonalRamp": [
+          "#120a00",
+          "#2f2200",
+          "#4e3d09",
+          "#705b1d",
+          "#957e3f",
+          "#b6a371",
+          "#d9c9a1",
+          "#faeecf"
+        ]
+      },
+      "gold-tint": {
+        "role": "secondary",
+        "displayName": "Gold Tint",
+        "canonical": "#f6efd5",
+        "tonalRamp": [
+          "#0d0b05",
+          "#272418",
+          "#444030",
+          "#635e49",
+          "#86806b",
+          "#aaa592",
+          "#cfcbbb",
+          "#f2efe3"
+        ]
+      },
+      "steel": {
+        "role": "tertiary",
+        "displayName": "Steel Blue",
+        "canonical": "#3d6b8c",
+        "tonalRamp": [
+          "#010d18",
+          "#0e2637",
+          "#23435a",
+          "#3a6280",
+          "#5b86a6",
+          "#86aac5",
+          "#b2cfe5",
+          "#dcf2ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Unlock heading only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The health sentence over the vault."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Wordmark on the intaglio plate."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Inline sheet titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, buttons, chips, nav items."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Usernames, ages, errors, notes."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Column heads, detail terms, tags."
+      },
+      "data": {
+        "displayName": "Data (Mono)",
+        "purpose": "Passwords, counts, scores, bits, timers. Tabular figures."
+      },
+      "microtext": {
+        "displayName": "Microtext",
+        "purpose": "Aria-hidden printed rule on the plate; never carries information."
+      }
+    },
+    "shadows": [
+      {
+        "name": "laid-sheet",
+        "value": "0 8px 24px -12px rgb(15 59 58 / 0.22)",
+        "purpose": "Inline Nueva credencial sheet only."
+      },
+      {
+        "name": "field-focus-halo",
+        "value": "0 0 0 3px rgb(15 59 58 / 0.16)",
+        "purpose": "Field focus, paired with an intaglio border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for every transition (--ease-out)."
+      },
+      {
+        "name": "state",
+        "value": "160ms",
+        "purpose": "Color and border changes on controls."
+      },
+      {
+        "name": "press",
+        "value": "120ms scale(0.97)",
+        "purpose": "Button press; Copiar uses 0.96."
+      },
+      {
+        "name": "reveal",
+        "value": "240-280ms fade + translateY(-4px to -6px)",
+        "purpose": "Row detail opening, sheet entrance, chevron rotation."
+      },
+      {
+        "name": "rosette-draw",
+        "value": "1100ms stroke-dashoffset; delay 140ms per band + 420ms/n per strand",
+        "purpose": "Unlock seal drawing itself on submit."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations collapse to 0.01ms; rosette renders complete",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop-narrow",
+        "value": "1100px"
+      },
+      {
+        "name": "phone-shell",
+        "value": "860px"
+      },
+      {
+        "name": "phone-row",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a screen: Desbloquear, Nueva credencial, Guardar.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg> Nueva credencial</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid transparent;font-weight:600;font-size:0.9375rem;white-space:nowrap;cursor:pointer;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1),transform 120ms cubic-bezier(0.16,1,0.3,1);background:var(--intaglio,#0f3b3a);color:#fff;} .ds-btn-primary:hover{background:var(--intaglio-hi,#17504e);} .ds-btn-primary:active{transform:scale(0.97);} .ds-btn-primary:focus-visible{outline:2px solid var(--steel,#3d6b8c);outline-offset:2px;} .ds-btn-primary:disabled{background:#7d9590;cursor:not-allowed;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions such as Cancelar, Generar and Ver todas.",
+      "html": "<button class=\"ds-btn-ghost\">Ver todas</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid transparent;font-weight:600;font-size:0.9375rem;white-space:nowrap;cursor:pointer;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1),transform 120ms cubic-bezier(0.16,1,0.3,1);background:var(--surface,#fff);border-color:var(--hairline,#cfd9d1);color:var(--ink,#1c1f24);} .ds-btn-ghost:hover{border-color:var(--intaglio,#0f3b3a);} .ds-btn-ghost:active{transform:scale(0.97);} .ds-btn-ghost:focus-visible{outline:2px solid var(--steel,#3d6b8c);outline-offset:2px;}"
+    },
+    {
+      "name": "Copiar Button",
+      "kind": "button",
+      "refersTo": "button-copy",
+      "description": "Fixed at the end of every credential row; confirms in place with a check and \"Copiada\".",
+      "html": "<div style=\"display:flex;gap:12px\"><button class=\"ds-copy\" aria-label=\"Copiar contraseña de GitHub\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 9h10v11H9zM5 15V4h10\"/></svg><span>Copiar</span></button><button class=\"ds-copy is-done\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg><span>Copiada</span></button></div>",
+      "css": ".ds-copy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:112px;height:40px;padding:0 14px;border:1.5px solid var(--intaglio,#0f3b3a);border-radius:8px;background:var(--surface,#fff);color:var(--intaglio,#0f3b3a);font-weight:600;font-size:0.9375rem;cursor:pointer;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1),transform 120ms cubic-bezier(0.16,1,0.3,1);} .ds-copy:hover,.ds-copy.is-done{background:var(--intaglio,#0f3b3a);color:#fff;} .ds-copy:active{transform:scale(0.96);} .ds-copy:focus-visible{outline:2px solid var(--steel,#3d6b8c);outline-offset:2px;}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "48px text field; intaglio border and halo on focus, burgundy border when invalid.",
+      "html": "<div class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4\"/></svg><input class=\"ds-field\" type=\"search\" placeholder=\"Buscar en 14 credenciales\" aria-label=\"Buscar credenciales\"></div>",
+      "css": ".ds-search{position:relative;max-width:420px;} .ds-search svg{position:absolute;left:14px;top:15px;color:var(--ink-soft,#4a544d);} .ds-field{display:block;width:100%;box-sizing:border-box;height:48px;padding:0 14px 0 44px;border:1.5px solid var(--hairline,#cfd9d1);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#1c1f24);font-size:1rem;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:border-color 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 160ms cubic-bezier(0.16,1,0.3,1);} .ds-field::placeholder{color:#5f6a62;} .ds-field:hover{border-color:#b4c2b8;} .ds-field:focus-visible{outline:none;border-color:var(--intaglio,#0f3b3a);box-shadow:0 0 0 3px rgb(15 59 58 / 0.16);} .ds-field[aria-invalid=\"true\"]{border-color:var(--burgundy,#b23a48);}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Toggle group over the health band; Mono count inked by problem tone.",
+      "html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"Filtrar por problema\"><button class=\"ds-chip\" aria-pressed=\"true\">Todas <span class=\"n\">14</span></button><button class=\"ds-chip crit\" aria-pressed=\"false\">Reutilizadas <span class=\"n\">3</span></button><button class=\"ds-chip old\" aria-pressed=\"false\">Antiguas <span class=\"n\">6</span></button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px;} .ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--hairline,#cfd9d1);background:var(--surface,#fff);color:var(--ink,#1c1f24);font-weight:600;font-size:0.9375rem;cursor:pointer;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1),color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-chip:hover{border-color:var(--intaglio,#0f3b3a);} .ds-chip:focus-visible{outline:2px solid var(--steel,#3d6b8c);outline-offset:2px;} .ds-chip .n{font-family:var(--font-data,'Atkinson Hyperlegible Mono',ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:0.875rem;color:var(--ink-soft,#4a544d);} .ds-chip.crit .n{color:var(--burgundy-ink,#8f2533);} .ds-chip.old .n{color:var(--gold-ink,#6f5708);} .ds-chip[aria-pressed=\"true\"]{background:var(--intaglio,#0f3b3a);border-color:var(--intaglio,#0f3b3a);color:#fff;} .ds-chip[aria-pressed=\"true\"] .n{color:var(--on-intaglio,#e4efea);}"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "tag-critical",
+      "description": "Problem label in a row: burgundy for reused or weak, gold for old.",
+      "html": "<div style=\"display:flex;gap:8px\"><span class=\"ds-tag\">Reutilizada</span><span class=\"ds-tag old\">Más de un año sin cambiar</span></div>",
+      "css": ".ds-tag{font-size:0.8125rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--burgundy-tint,#f7e6e8);color:var(--burgundy-ink,#8f2533);white-space:nowrap;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);} .ds-tag.old{background:var(--gold-tint,#f6efd5);color:var(--gold-ink,#6f5708);}"
+    },
+    {
+      "name": "Intaglio Rail",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Desktop navigation plate; the active item is paper showing through the plate.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Navegación principal\"><p class=\"ds-brand\">GestorClaves</p><p class=\"ds-micro\" aria-hidden=\"true\">GESTORCLAVES · BÓVEDA PERSONAL · GESTORCLAVES · BÓVEDA PERSONAL ·</p><a class=\"ds-nav is-active\" href=\"#\" aria-current=\"page\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v14H4zM12 15a3 3 0 100-6 3 3 0 000 6zM12 9V7.5M12 16.5V15M7 19v1.5M17 19v1.5\"/></svg> Bóveda <span class=\"c\">14</span></a><span class=\"ds-nav soon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l2-5 4 10 2-5h6\"/></svg> Salud <span class=\"p\">Pronto</span></span><button class=\"ds-lock\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3\"/></svg> Bloquear ahora</button></nav>",
+      "css": ".ds-rail{width:248px;box-sizing:border-box;background:var(--intaglio,#0f3b3a);color:var(--on-intaglio,#e4efea);padding:28px 18px 20px;display:grid;gap:2px;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);} .ds-brand{margin:0;font-weight:800;font-size:1.375rem;letter-spacing:-0.01em;} .ds-micro{margin:10px 0 28px;color:#8fb5ab;font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace;font-size:7px;letter-spacing:0.24em;line-height:1;white-space:nowrap;overflow:hidden;user-select:none;} .ds-nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--on-intaglio,#e4efea);text-decoration:none;font-size:0.9375rem;} .ds-nav.is-active{background:var(--paper,#e9eee6);color:var(--intaglio,#0f3b3a);font-weight:600;} .ds-nav .c{margin-left:auto;font-family:var(--font-data,'Atkinson Hyperlegible Mono',ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:0.8125rem;} .ds-nav.soon{color:var(--on-intaglio-soft,#a9c7bf);} .ds-nav .p{margin-left:auto;font-size:0.6875rem;letter-spacing:0.04em;border:1px solid #3d7a72;border-radius:999px;padding:1px 8px;} .ds-nav:focus-visible,.ds-lock:focus-visible{outline:2px solid var(--on-intaglio,#e4efea);outline-offset:2px;} .ds-lock{margin-top:20px;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3d7a72;background:transparent;color:var(--on-intaglio,#e4efea);font-weight:600;font-size:0.875rem;cursor:pointer;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:background-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-lock:hover{background:var(--intaglio-hi,#17504e);}"
+    },
+    {
+      "name": "Guilloché Rosette",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature strength mark: shared geometry, strands toned ok/critico/antiguo, gold outer ring and steel inner rings. In broken mode (the health seal) every strand opens a sector at the top sized by the share of problems; strands are never dashed.",
+      "html": "<div class=\"ds-rosette-demo\"><svg class=\"ds-rosette\" viewBox=\"-100 -100 200 200\" width=\"196\" height=\"196\" role=\"img\" aria-label=\"Roseta de salud: 74 de 100\"><circle r=\"97\" stroke=\"var(--gold,#c9a227)\"/><path d=\"M55.0 -66.5L59.8 -65.2L63.4 -62.4L65.7 -58.4L66.7 -53.4L66.3 -47.7L64.7 -41.8L62.3 -35.9L59.5 -30.3L56.7 -25.3L54.5 -21.1L53.2 -17.5L53.1 -14.5L54.3 -11.9L57.0 -9.5L60.9 -7.0L65.6 -4.1L70.8 -0.8L75.9 3.0L80.4 7.3L83.9 11.9L85.9 16.7L86.3 21.4L84.9 25.7L81.8 29.4L77.2 32.3L71.6 34.4L65.4 35.6L59.1 36.2L53.1 36.4L47.8 36.5L43.5 36.9L40.3 37.9L38.2 39.7L37.0 42.7L36.6 46.7L36.4 51.8L36.3 57.7L35.8 64.0L34.8 70.3L32.9 76.0L30.2 80.8L26.7 84.3L22.5 86.1L17.8 86.2L13.0 84.5L8.3 81.3L3.9 77.0L0.0 72.0L-3.4 66.8L-6.3 61.9L-8.9 57.8L-11.4 54.8L-13.9 53.2L-16.8 53.0L-20.2 54.1L-24.3 56.1L-29.1 58.8L-34.5 61.7L-40.4 64.2L-46.4 66.0L-52.2 66.7L-57.3 66.1L-61.6 64.1L-64.7 60.7L-66.3 56.2L-66.6 50.9L-65.7 45.0L-63.7 39.0L-61.0 33.2L-58.2 27.9L-55.6 23.3L-53.7 19.3L-52.9 16.1L-53.5 13.3L-55.4 10.8L-58.7 8.3L-63.0 5.7L-68.0 2.7L-73.2 -0.9L-78.1 -4.9L-82.2 -9.4L-85.0 -14.2L-86.3 -18.9L-85.8 -23.5L-83.6 -27.5L-79.8 -30.9L-74.8 -33.4L-68.8 -35.1L-62.5 -36.0L-56.3 -36.3L-50.6 -36.4L-45.7 -36.6L-41.9 -37.2L-39.2 -38.6L-37.6 -41.0L-36.7 -44.4\" stroke=\"var(--intaglio,#0f3b3a)\"/><path d=\"M54.2 -65.6L54.9 -59.9L54.5 -53.7L53.3 -47.4L51.7 -41.4L50.0 -36.1L48.8 -31.5L48.4 -27.8L49.0 -25.0L50.9 -22.8L54.2 -21.0L58.6 -19.3L63.9 -17.5L69.7 -15.3L75.4 -12.6L80.7 -9.2L84.9 -5.3L87.8 -1.0L88.9 3.5L88.2 8.0L85.8 12.2L81.8 15.9L76.7 19.0L70.8 21.5L64.7 23.3L59.0 24.7L53.9 25.9L49.9 27.2L47.1 28.8L45.5 31.2L45.1 34.4L45.5 38.6L46.5 43.7L47.6 49.5L48.4 55.8L48.6 62.1L47.9 68.1L46.1 73.3L43.3 77.2L39.4 79.7L34.9 80.6L29.8 79.8L24.5 77.5L19.3 74.1L14.5 70.0L10.1 65.6L6.3 61.5L3.0 58.1L0.0 55.8L-2.8 54.9L-5.7 55.5L-8.9 57.3L-12.5 60.3L-16.7 64.0L-21.5 67.9L-26.7 71.5L-32.2 74.4L-37.7 76.2L-42.9 76.5L-47.4 75.3L-50.9 72.5L-53.4 68.3L-54.7 63.0L-54.8 57.0L-54.0 50.7L-52.6 44.6L-50.9 38.9L-49.4 33.9L-48.5 29.7L-48.5 26.4L-49.7 23.9L-52.3 21.9L-56.1 20.2L-61.0 18.5L-66.5 16.5L-72.4 14.1L-78.0 11.1L-82.8 7.5L-86.4 3.4L-88.5 -1.0L-88.8 -5.6L-87.3 -10.0L-84.1 -14.0L-79.6 -17.5L-74.0 -20.3L-68.0 -22.4L-62.0 -24.0L-56.5 -25.3L-51.9 -26.4L-48.4 -27.9L-46.2 -29.8L-45.2 -32.6L-45.2 -36.2L-46.0 -40.8L-47.0 -46.3L-48.0 -52.4L-48.6 -58.7\" stroke=\"var(--intaglio,#0f3b3a)\"/><path d=\"M41.9 -50.7L41.4 -45.2L41.2 -40.5L41.6 -37.0L42.9 -34.4L45.4 -32.7L49.1 -31.7L53.8 -31.0L59.5 -30.3L65.6 -29.3L71.8 -27.8L77.6 -25.5L82.4 -22.5L85.9 -18.8L87.8 -14.6L87.9 -10.0L86.2 -5.4L82.9 -1.0L78.4 3.1L73.2 6.6L67.6 9.6L62.3 12.1L57.7 14.3L54.1 16.4L51.9 18.7L51.0 21.4L51.4 24.7L52.8 28.7L54.8 33.6L57.1 39.1L59.1 45.1L60.5 51.3L61.0 57.3L60.2 62.6L58.1 67.0L54.8 70.0L50.4 71.7L45.2 71.8L39.5 70.6L33.7 68.2L28.2 65.1L23.0 61.7L18.5 58.5L14.6 56.0L11.3 54.5L8.4 54.4L5.7 55.6L3.0 58.2L0.0 62.0L-3.4 66.5L-7.3 71.4L-11.7 76.0L-16.5 79.9L-21.6 82.6L-26.5 83.8L-31.1 83.4L-35.1 81.2L-38.3 77.5L-40.6 72.5L-41.9 66.6L-42.3 60.2L-42.1 53.9L-41.7 48.0L-41.3 42.9L-41.3 38.8L-42.1 35.7L-43.9 33.5L-46.9 32.2L-51.1 31.3L-56.3 30.7L-62.3 29.9L-68.5 28.7L-74.6 26.8L-79.9 24.3L-84.2 20.9L-87.0 16.9L-88.0 12.5L-87.3 7.9L-84.9 3.3L-81.0 -1.0L-76.1 -4.8L-70.6 -8.1L-65.1 -10.8L-60.0 -13.2L-55.9 -15.3L-52.9 -17.4L-51.3 -19.8L-51.0 -22.8L-51.9 -26.4L-53.6 -30.9L-55.9 -36.1L-58.1 -41.9L-59.9 -48.0L-60.9 -54.1L-60.8 -59.8L-59.4 -64.7L-56.7 -68.5\" stroke=\"var(--burgundy,#b23a48)\"/><path d=\"M35.1 -42.4L37.9 -41.4L41.9 -41.2L46.8 -41.6L52.5 -42.1L58.7 -42.3L65.1 -42.0L71.2 -41.0L76.4 -38.9L80.5 -35.9L83.0 -32.1L83.9 -27.6L83.0 -22.7L80.6 -17.7L77.0 -12.8L72.5 -8.3L67.6 -4.3L63.0 -0.7L59.0 2.3L56.1 5.1L54.5 7.8L54.4 10.6L55.5 13.8L57.9 17.6L60.9 21.9L64.3 26.9L67.5 32.4L70.1 38.2L71.6 43.9L71.8 49.2L70.5 53.8L67.8 57.4L63.7 59.8L58.6 60.9L52.7 60.7L46.6 59.5L40.5 57.6L34.8 55.3L29.8 53.2L25.5 51.6L22.1 51.0L19.2 51.5L16.9 53.5L14.8 56.7L12.7 61.1L10.2 66.3L7.4 71.9L3.9 77.3L0.0 82.0L-4.4 85.6L-9.0 87.6L-13.6 88.0L-17.9 86.5L-21.7 83.3L-24.9 78.8L-27.3 73.2L-29.0 67.1L-30.1 60.9L-30.8 55.1L-31.5 50.1L-32.4 46.1L-33.9 43.4L-36.3 41.8L-39.6 41.2L-44.0 41.3L-49.3 41.8L-55.3 42.2L-61.7 42.3L-68.0 41.7L-73.7 40.1L-78.4 37.7L-81.8 34.3L-83.6 30.1L-83.7 25.4L-82.1 20.4L-79.1 15.4L-75.0 10.7L-70.2 6.4L-65.4 2.6L-61.1 -0.7L-57.5 -3.6L-55.2 -6.3L-54.3 -9.0L-54.7 -12.0L-56.5 -15.5L-59.2 -19.5L-62.5 -24.2L-65.9 -29.4L-68.8 -35.1L-71.0 -40.8L-71.9 -46.4L-71.4 -51.5L-69.5 -55.6L-66.1 -58.7L-61.4 -60.5L-55.9 -61.0L-49.9 -60.3\" stroke=\"var(--gold,#c9a227)\"/><path d=\"M43.2 -52.2L49.3 -53.8L55.6 -54.7L61.7 -54.8L67.2 -53.8L71.6 -51.6L74.8 -48.3L76.4 -44.0L76.4 -38.9L75.0 -33.5L72.3 -28.0L68.8 -22.6L64.9 -17.7L61.1 -13.4L57.9 -9.6L55.8 -6.4L54.9 -3.5L55.5 -0.7L57.5 2.3L60.6 5.5L64.6 9.2L69.0 13.4L73.2 18.2L76.8 23.3L79.4 28.6L80.5 33.7L80.1 38.5L78.0 42.5L74.3 45.5L69.4 47.6L63.6 48.5L57.3 48.5L50.9 47.8L45.0 46.8L39.7 45.7L35.3 45.1L31.9 45.3L29.3 46.6L27.5 49.1L26.2 52.9L25.0 57.7L23.7 63.4L22.0 69.4L19.7 75.4L16.7 80.7L13.1 85.0L9.0 87.8L4.5 88.9L0.0 88.2L-4.4 85.7L-8.4 81.8L-11.8 76.7L-14.7 71.0L-17.0 65.2L-18.9 59.7L-20.6 55.1L-22.3 51.6L-24.4 49.3L-27.1 48.4L-30.6 48.6L-34.9 49.7L-40.1 51.3L-46.0 53.0L-52.2 54.3L-58.5 54.9L-64.3 54.5L-69.4 52.9L-73.3 50.2L-75.7 46.4L-76.6 41.7L-75.9 36.5L-73.9 30.9L-70.7 25.5L-67.0 20.3L-63.1 15.7L-59.5 11.6L-56.8 8.1L-55.2 5.0L-55.0 2.2L-56.2 -0.7L-58.8 -3.7L-62.4 -7.1L-66.6 -11.1L-71.0 -15.6L-75.0 -20.5L-78.2 -25.7L-80.1 -31.0L-80.5 -36.0L-79.3 -40.4L-76.4 -44.0L-72.2 -46.6L-66.8 -48.1L-60.7 -48.6L-54.3 -48.3L-48.1 -47.4L-42.4 -46.3L-37.5 -45.4\" stroke=\"var(--intaglio,#0f3b3a)\"/><path d=\"M29.5 -35.6L33.6 -36.6L37.4 -36.8L40.6 -36.1L42.9 -34.4L44.2 -31.8L44.2 -28.6L43.3 -24.9L41.5 -21.1L39.3 -17.5L37.0 -14.3L35.2 -11.6L34.2 -9.4L34.2 -7.5L35.4 -5.9L37.6 -4.3L40.7 -2.6L44.2 -0.5L47.7 1.9L50.7 4.6L52.8 7.5L53.7 10.5L53.3 13.2L51.5 15.6L48.6 17.5L44.8 18.8L40.6 19.5L36.5 19.9L32.8 20.1L29.9 20.5L27.9 21.3L26.9 22.8L26.6 25.0L27.0 28.1L27.6 31.8L28.1 36.0L28.2 40.2L27.7 44.1L26.4 47.2L24.4 49.3L21.7 50.1L18.5 49.7L15.2 48.1L11.9 45.6L8.8 42.7L6.1 39.7L3.8 37.3L1.8 35.6L0.0 35.0L-1.8 35.6L-3.8 37.3L-6.1 39.7L-8.8 42.7L-11.9 45.6L-15.2 48.1L-18.5 49.7L-21.7 50.1L-24.4 49.3L-26.4 47.2L-27.7 44.1L-28.2 40.2L-28.1 36.0L-27.6 31.8L-27.0 28.1L-26.6 25.0L-26.9 22.8L-27.9 21.3L-29.9 20.5L-32.8 20.1L-36.5 19.9L-40.6 19.5L-44.8 18.8L-48.6 17.5L-51.5 15.6L-53.3 13.2L-53.7 10.5L-52.8 7.5L-50.7 4.6L-47.7 1.9L-44.2 -0.5L-40.7 -2.6L-37.6 -4.3L-35.4 -5.9L-34.2 -7.5L-34.2 -9.4L-35.2 -11.6L-37.0 -14.3L-39.3 -17.5L-41.5 -21.1L-43.3 -24.9L-44.2 -28.6L-44.2 -31.8L-42.9 -34.4L-40.6 -36.1L-37.4 -36.8L-33.6 -36.6L-29.5 -35.6\" stroke=\"var(--intaglio,#0f3b3a)\"/><path d=\"M33.0 -39.9L36.5 -39.8L39.2 -38.5L40.9 -36.3L41.5 -33.3L41.1 -29.6L39.8 -25.7L38.0 -21.9L36.1 -18.4L34.4 -15.4L33.3 -12.9L33.2 -10.9L34.3 -9.4L36.4 -8.0L39.4 -6.6L43.0 -4.9L46.8 -2.9L50.2 -0.6L52.8 2.1L54.3 4.9L54.4 7.7L53.2 10.4L50.7 12.6L47.2 14.3L43.2 15.6L39.1 16.4L35.3 17.0L32.2 17.6L30.1 18.4L28.9 19.8L28.7 21.9L29.2 24.8L30.1 28.3L31.1 32.3L31.7 36.5L31.7 40.5L30.9 43.9L29.2 46.4L26.8 47.8L23.7 48.0L20.3 46.9L16.8 44.9L13.4 42.4L10.4 39.7L7.7 37.3L5.5 35.5L3.6 34.9L1.8 35.3L0.0 36.9L-2.0 39.4L-4.4 42.5L-7.1 45.8L-10.1 48.6L-13.2 50.8L-16.4 51.8L-19.2 51.5L-21.6 49.9L-23.3 47.2L-24.4 43.5L-24.8 39.4L-24.7 35.2L-24.4 31.3L-24.3 28.0L-24.6 25.5L-25.5 24.0L-27.4 23.2L-30.1 23.0L-33.6 23.1L-37.7 23.1L-41.9 22.8L-45.9 22.1L-49.2 20.6L-51.5 18.5L-52.5 15.9L-52.2 13.0L-50.6 9.9L-48.1 6.8L-44.9 4.1L-41.5 1.6L-38.5 -0.5L-36.2 -2.3L-34.9 -4.0L-34.7 -5.8L-35.7 -7.8L-37.6 -10.3L-40.1 -13.2L-42.6 -16.5L-44.9 -20.1L-46.4 -23.6L-46.9 -27.0L-46.2 -29.8L-44.3 -31.9L-41.4 -33.1L-37.7 -33.5L-33.6 -33.0L-29.4 -32.1L-25.6 -31.0\" stroke=\"var(--intaglio,#0f3b3a)\"/><path d=\"M34.9 -42.2L37.1 -40.4L38.2 -37.6L38.4 -34.1L37.6 -30.2L36.3 -26.1L34.7 -22.4L33.1 -19.1L32.2 -16.4L32.0 -14.3L32.9 -12.7L34.9 -11.5L37.9 -10.4L41.5 -9.1L45.4 -7.6L49.1 -5.6L52.2 -3.3L54.2 -0.6L54.9 2.2L54.3 4.9L52.3 7.4L49.2 9.6L45.4 11.3L41.4 12.6L37.6 13.5L34.3 14.4L32.0 15.4L30.7 16.7L30.5 18.7L31.1 21.3L32.2 24.6L33.5 28.4L34.6 32.5L35.2 36.6L34.9 40.2L33.7 43.1L31.6 44.9L28.7 45.6L25.3 45.2L21.6 43.7L18.0 41.6L14.6 39.2L11.7 36.9L9.2 35.2L7.1 34.4L5.4 34.8L3.7 36.2L2.0 38.7L0.0 41.9L-2.3 45.4L-5.0 48.6L-7.9 51.3L-10.9 52.9L-13.9 53.2L-16.5 52.1L-18.6 49.8L-20.1 46.5L-21.0 42.5L-21.4 38.2L-21.5 34.2L-21.6 30.8L-22.0 28.1L-22.9 26.4L-24.6 25.6L-27.2 25.5L-30.5 25.9L-34.5 26.3L-38.7 26.5L-42.8 26.2L-46.4 25.3L-49.2 23.6L-50.7 21.2L-51.0 18.4L-50.0 15.2L-47.9 11.9L-45.1 8.8L-41.9 6.0L-39.0 3.5L-36.7 1.4L-35.3 -0.4L-35.0 -2.2L-35.9 -4.1L-37.8 -6.3L-40.4 -8.9L-43.3 -11.8L-45.9 -15.1L-48.0 -18.6L-49.0 -21.9L-48.9 -24.9L-47.5 -27.3L-44.9 -29.0L-41.5 -29.9L-37.4 -30.0L-33.2 -29.5L-29.2 -28.7L-25.7 -28.0L-22.9 -27.7\" stroke=\"var(--burgundy,#b23a48)\"/><path d=\"M34.5 -41.6L35.1 -38.3L35.0 -34.4L34.1 -30.3L32.8 -26.3L31.6 -22.7L30.7 -19.8L30.5 -17.6L31.3 -15.9L33.1 -14.8L36.0 -13.9L39.6 -13.0L43.6 -11.9L47.5 -10.4L51.0 -8.5L53.5 -6.1L54.8 -3.4L54.7 -0.6L53.3 2.1L50.6 4.6L47.2 6.7L43.3 8.4L39.5 9.8L36.2 11.0L33.7 12.1L32.3 13.5L32.0 15.4L32.6 17.8L33.9 20.8L35.5 24.4L37.1 28.3L38.1 32.3L38.4 36.1L37.7 39.2L36.0 41.5L33.4 42.8L30.1 42.9L26.4 42.0L22.6 40.3L18.9 38.2L15.6 36.1L12.9 34.5L10.7 33.7L8.8 33.9L7.3 35.3L5.8 37.7L4.2 40.9L2.3 44.5L0.0 48.1L-2.6 51.2L-5.5 53.3L-8.4 54.2L-11.1 53.7L-13.5 51.9L-15.5 48.9L-16.9 45.2L-17.7 41.0L-18.3 36.9L-18.7 33.3L-19.2 30.5L-20.2 28.7L-21.7 27.8L-24.1 27.8L-27.2 28.3L-31.0 29.1L-35.1 29.8L-39.3 30.0L-43.2 29.6L-46.2 28.3L-48.3 26.3L-49.1 23.6L-48.7 20.4L-47.1 17.0L-44.7 13.6L-41.9 10.4L-39.1 7.6L-36.8 5.2L-35.4 3.2L-35.0 1.4L-35.8 -0.4L-37.6 -2.4L-40.3 -4.6L-43.4 -7.2L-46.4 -10.2L-49.0 -13.4L-50.6 -16.7L-51.0 -19.7L-50.2 -22.4L-48.0 -24.5L-44.9 -25.8L-41.0 -26.4L-36.7 -26.5L-32.6 -26.1L-28.9 -25.7L-25.9 -25.5L-23.8 -25.9L-22.4 -27.1\" stroke=\"var(--gold,#c9a227)\"/><path d=\"M31.8 -38.4L31.4 -34.2L30.6 -30.1L29.6 -26.3L28.9 -23.1L28.7 -20.7L29.4 -19.0L31.1 -17.9L33.8 -17.2L37.3 -16.7L41.3 -16.0L45.4 -15.0L49.2 -13.5L52.2 -11.4L54.0 -9.0L54.5 -6.2L53.7 -3.4L51.5 -0.6L48.4 1.9L44.8 4.1L41.1 5.8L37.7 7.3L35.1 8.7L33.6 10.2L33.2 11.9L33.8 14.1L35.2 16.9L37.1 20.2L39.0 23.9L40.6 27.8L41.4 31.6L41.3 35.0L40.1 37.6L37.8 39.3L34.7 40.0L31.0 39.6L27.0 38.5L23.2 36.8L19.6 35.0L16.6 33.5L14.1 32.7L12.2 32.8L10.8 34.0L9.5 36.3L8.2 39.5L6.7 43.2L4.8 47.0L2.6 50.5L0.0 53.1L-2.8 54.6L-5.6 54.7L-8.2 53.4L-10.5 50.9L-12.4 47.4L-13.7 43.4L-14.7 39.4L-15.4 35.7L-16.2 32.7L-17.2 30.7L-18.7 29.7L-20.9 29.7L-23.8 30.4L-27.3 31.5L-31.3 32.6L-35.5 33.3L-39.4 33.4L-42.8 32.7L-45.3 31.1L-46.7 28.6L-46.8 25.5L-45.8 22.0L-43.9 18.4L-41.5 14.9L-38.9 11.8L-36.7 9.1L-35.1 6.8L-34.7 4.9L-35.3 3.2L-37.1 1.5L-39.8 -0.5L-43.0 -2.7L-46.4 -5.3L-49.3 -8.2L-51.5 -11.3L-52.5 -14.4L-52.2 -17.2L-50.6 -19.6L-47.8 -21.4L-44.1 -22.5L-40.0 -23.0L-35.8 -23.1L-31.9 -23.0L-28.7 -23.0L-26.4 -23.5L-25.0 -24.6L-24.4 -26.6L-24.3 -29.4\" stroke=\"var(--intaglio,#0f3b3a)\"/><path d=\"M13.1 -15.9L15.1 -16.4L17.3 -17.1L19.6 -17.4L21.7 -17.4L23.4 -16.8L24.3 -15.7L24.5 -14.1L24.0 -12.2L22.9 -10.2L21.5 -8.3L20.1 -6.6L19.1 -5.2L18.6 -4.1L18.9 -3.1L19.9 -2.3L21.5 -1.4L23.5 -0.3L25.5 1.0L27.2 2.5L28.2 4.0L28.5 5.5L27.8 6.9L26.3 8.0L24.3 8.8L22.0 9.2L19.7 9.5L17.8 9.7L16.4 10.1L15.7 10.8L15.6 11.9L16.0 13.5L16.6 15.6L17.2 17.9L17.5 20.2L17.3 22.2L16.6 23.7L15.4 24.4L13.7 24.5L11.8 23.8L9.8 22.6L7.9 21.2L6.3 19.8L4.9 18.9L3.9 18.6L2.9 19.1L2.1 20.2L1.1 22.0L0.0 24.0L-1.3 26.0L-2.8 27.5L-4.4 28.4L-5.9 28.4L-7.2 27.5L-8.2 25.9L-8.9 23.8L-9.3 21.5L-9.5 19.2L-9.8 17.4L-10.2 16.2L-11.0 15.6L-12.2 15.6L-14.0 16.1L-16.1 16.7L-18.4 17.3L-20.6 17.5L-22.6 17.2L-23.9 16.4L-24.5 15.0L-24.4 13.3L-23.6 11.3L-22.3 9.3L-20.8 7.5L-19.6 5.9L-18.8 4.7L-18.7 3.6L-19.3 2.7L-20.6 1.9L-22.4 0.9L-24.5 -0.3L-26.4 -1.7L-27.8 -3.2L-28.5 -4.7L-28.3 -6.2L-27.2 -7.4L-25.5 -8.4L-23.3 -9.0L-20.9 -9.3L-18.8 -9.6L-17.1 -9.8L-16.0 -10.3L-15.6 -11.2L-15.7 -12.6L-16.2 -14.4L-16.9 -16.6L-17.4 -18.9L-17.5 -21.1\" stroke=\"var(--intaglio,#0f3b3a)\"/><path d=\"M16.8 -20.3L18.9 -20.6L20.6 -20.2L21.6 -19.2L22.0 -17.6L21.8 -15.7L20.9 -13.5L19.9 -11.4L18.8 -9.6L18.0 -8.0L17.8 -6.9L18.2 -6.0L19.4 -5.3L21.2 -4.7L23.4 -3.9L25.5 -2.9L27.4 -1.7L28.6 -0.3L29.0 1.1L28.5 2.6L27.1 3.9L25.2 4.9L23.0 5.7L20.8 6.3L19.0 6.8L17.7 7.4L17.2 8.2L17.3 9.4L18.0 11.0L18.9 13.0L19.8 15.1L20.5 17.3L20.6 19.3L20.1 20.9L18.9 21.8L17.2 22.0L15.2 21.6L13.0 20.7L11.0 19.6L9.2 18.5L7.7 17.9L6.6 17.8L5.8 18.5L5.2 19.8L4.5 21.7L3.7 23.9L2.7 26.0L1.4 27.7L0.0 28.8L-1.5 28.9L-2.9 28.2L-4.1 26.7L-5.1 24.7L-5.9 22.5L-6.4 20.3L-6.9 18.6L-7.6 17.5L-8.5 17.1L-9.8 17.4L-11.4 18.2L-13.4 19.1L-15.6 20.0L-17.8 20.5L-19.7 20.5L-21.1 19.8L-21.9 18.6L-22.0 16.8L-21.4 14.7L-20.5 12.5L-19.3 10.5L-18.3 8.8L-17.8 7.5L-17.9 6.4L-18.7 5.7L-20.2 5.0L-22.2 4.3L-24.4 3.5L-26.4 2.4L-28.0 1.1L-28.9 -0.3L-28.9 -1.8L-28.0 -3.2L-26.3 -4.4L-24.2 -5.3L-21.9 -6.0L-19.9 -6.5L-18.3 -7.1L-17.4 -7.8L-17.1 -8.7L-17.5 -10.1L-18.4 -11.9L-19.3 -13.9L-20.2 -16.2L-20.6 -18.3L-20.4 -20.1L-19.6 -21.4L-18.2 -22.0\" stroke=\"var(--intaglio,#0f3b3a)\"/><path d=\"M18.4 -22.3L19.0 -20.7L19.0 -18.7L18.5 -16.5L17.8 -14.2L17.0 -12.2L16.5 -10.6L16.5 -9.5L17.1 -8.7L18.5 -8.3L20.4 -7.9L22.6 -7.5L24.9 -6.8L26.9 -5.9L28.3 -4.7L28.8 -3.3L28.5 -1.8L27.3 -0.3L25.5 1.0L23.4 2.1L21.4 3.0L19.7 3.8L18.6 4.6L18.2 5.5L18.6 6.7L19.5 8.2L20.8 10.0L22.0 12.0L23.0 14.1L23.3 16.0L23.0 17.6L22.0 18.6L20.3 19.1L18.2 18.9L15.9 18.4L13.7 17.6L11.8 16.8L10.3 16.4L9.3 16.6L8.6 17.4L8.2 18.9L7.8 20.9L7.3 23.2L6.6 25.4L5.6 27.3L4.4 28.5L3.0 28.8L1.4 28.3L0.0 26.9L-1.3 25.1L-2.4 22.9L-3.2 20.9L-4.0 19.4L-4.8 18.4L-5.8 18.3L-7.0 18.8L-8.6 19.8L-10.4 21.1L-12.5 22.3L-14.5 23.1L-16.4 23.3L-17.9 22.8L-18.8 21.6L-19.1 19.8L-18.8 17.7L-18.2 15.4L-17.4 13.3L-16.7 11.4L-16.4 10.1L-16.7 9.1L-17.7 8.5L-19.3 8.1L-21.4 7.7L-23.7 7.2L-25.9 6.4L-27.6 5.4L-28.6 4.1L-28.8 2.6L-28.0 1.1L-26.5 -0.3L-24.6 -1.5L-22.5 -2.6L-20.5 -3.4L-19.1 -4.2L-18.3 -5.0L-18.3 -6.0L-19.0 -7.3L-20.1 -9.0L-21.4 -10.9L-22.5 -13.0L-23.2 -15.0L-23.3 -16.8L-22.6 -18.1L-21.3 -18.9L-19.4 -19.1L-17.2 -18.7L-14.9 -18.0\" stroke=\"var(--burgundy,#b23a48)\"/><path d=\"M15.7 -19.0L15.3 -16.7L14.8 -14.6L14.6 -13.0L14.8 -11.9L15.7 -11.3L17.1 -11.0L19.1 -11.0L21.4 -10.9L23.7 -10.6L25.8 -10.0L27.3 -9.0L28.0 -7.6L27.8 -6.1L26.8 -4.5L25.2 -2.9L23.3 -1.5L21.5 -0.3L19.9 0.8L19.0 1.7L18.9 2.7L19.5 3.8L20.7 5.1L22.2 6.7L23.8 8.6L25.0 10.5L25.6 12.3L25.4 13.9L24.5 15.0L22.9 15.7L20.8 15.9L18.4 15.6L16.2 15.2L14.2 14.8L12.7 14.6L11.7 15.0L11.2 15.9L11.0 17.5L11.0 19.6L10.9 21.9L10.5 24.2L9.8 26.2L8.7 27.5L7.3 28.0L5.7 27.6L4.1 26.5L2.5 24.8L1.2 22.9L0.0 21.1L-1.0 19.7L-1.9 18.9L-2.9 19.0L-4.1 19.7L-5.5 21.0L-7.1 22.6L-9.0 24.1L-10.9 25.2L-12.7 25.6L-14.2 25.3L-15.2 24.2L-15.8 22.4L-15.8 20.2L-15.5 17.9L-15.1 15.7L-14.7 13.8L-14.6 12.4L-15.1 11.6L-16.2 11.1L-18.0 11.0L-20.1 11.0L-22.5 10.8L-24.7 10.4L-26.6 9.6L-27.7 8.4L-28.0 7.0L-27.4 5.3L-26.1 3.7L-24.4 2.2L-22.4 0.9L-20.7 -0.2L-19.4 -1.2L-18.9 -2.2L-19.1 -3.2L-20.0 -4.4L-21.4 -5.8L-22.9 -7.6L-24.4 -9.4L-25.3 -11.3L-25.6 -13.1L-25.1 -14.5L-23.8 -15.4L-22.0 -15.8L-19.7 -15.8L-17.4 -15.4L-15.2 -15.0L-13.4 -14.6L-12.2 -14.7\" stroke=\"var(--gold,#c9a227)\"/><path d=\"M12.4 -15.0L12.8 -14.0L13.8 -13.6L15.3 -13.6L17.3 -13.9L19.6 -14.1L22.0 -14.2L24.1 -13.8L25.6 -13.1L26.5 -11.8L26.5 -10.2L25.7 -8.5L24.3 -6.7L22.7 -5.0L21.0 -3.5L19.7 -2.3L19.1 -1.2L19.1 -0.2L19.9 0.8L21.4 1.9L23.1 3.3L24.9 4.9L26.4 6.6L27.2 8.3L27.3 9.8L26.5 11.1L24.9 12.0L22.8 12.4L20.5 12.5L18.2 12.4L16.2 12.3L14.7 12.5L13.9 13.0L13.5 14.1L13.6 15.7L13.9 17.8L14.2 20.1L14.1 22.5L13.7 24.5L12.8 25.9L11.5 26.5L9.8 26.4L8.0 25.4L6.3 24.0L4.6 22.3L3.2 20.7L2.0 19.5L1.0 19.0L0.0 19.2L-1.0 20.2L-2.2 21.8L-3.6 23.6L-5.2 25.3L-7.0 26.6L-8.6 27.3L-10.1 27.2L-11.3 26.2L-12.1 24.5L-12.5 22.3L-12.5 19.9L-12.4 17.7L-12.4 15.8L-12.6 14.5L-13.2 13.7L-14.4 13.5L-16.2 13.7L-18.3 14.0L-20.7 14.2L-23.0 14.1L-24.9 13.5L-26.1 12.5L-26.6 11.1L-26.2 9.4L-25.1 7.6L-23.6 5.9L-21.9 4.3L-20.4 2.9L-19.3 1.8L-19.0 0.7L-19.4 -0.2L-20.5 -1.3L-22.2 -2.5L-24.0 -4.0L-25.7 -5.6L-26.9 -7.3L-27.4 -9.0L-27.0 -10.4L-25.8 -11.5L-24.0 -12.2L-21.7 -12.5L-19.4 -12.5L-17.2 -12.4L-15.4 -12.4L-14.2 -12.7L-13.7 -13.4L-13.6 -14.8L-13.8 -16.6\" stroke=\"var(--intaglio,#0f3b3a)\"/><circle r=\"13\" stroke=\"var(--steel,#3d6b8c)\"/><circle r=\"9\" stroke=\"var(--steel,#3d6b8c)\"/></svg><p>Salud de la bóveda: <span class=\"n\">74</span> de 100</p></div>",
+      "css": ".ds-rosette-demo{display:flex;align-items:center;gap:28px;background:var(--surface,#fff);border:1px solid var(--hairline,#cfd9d1);border-radius:10px;padding:24px 32px;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);} .ds-rosette-demo p{margin:0;font-size:1.625rem;line-height:1.2;font-weight:800;letter-spacing:-0.015em;color:var(--ink,#1c1f24);} .ds-rosette-demo .n{font-family:var(--font-data,'Atkinson Hyperlegible Mono',ui-monospace,monospace);font-variant-numeric:tabular-nums;} .ds-rosette{overflow:visible;flex:none;} .ds-rosette circle,.ds-rosette path{fill:none;stroke-width:0.9;vector-effect:non-scaling-stroke;stroke-linejoin:round;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Papel de seguridad",
+    "overview": "GestorClaves is drawn as security printing: the cool green-grey stock of a banknote or a passport page, an intaglio-green plate, and a guilloché rosette that stands in for every password's strength. More entropy draws more lobes, strands and bands. The vault's health is one large rosette that closes as a seal only when every credential is healthy. While problems remain, every strand leaves an open sector at the top, so the seal stays visibly unclosed. This replaces the category default (dark sidebar, list, detail panel, and a green/amber/red strength bar).\n\nThe world is calm and dense, built for getting one credential out in seconds. White work surfaces sit on the paper ground behind a single 1px hairline. The dark intaglio plate holds the brand, navigation, and lock: the rail on desktop, the top and bottom bars on phone, and the left half of the unlock screen. Ornament is limited to two printing devices, the rosette and the microtext rule. Everything else is plain, legible, and tabular.\n\nAtkinson Hyperlegible carries the whole interface. Its Mono cut is kept for secrets and figures, so passwords, counts, scores and bits always read as data.",
+    "keyCharacteristics": [
+      "Cool security-paper ground (never cream) with white hairlined work surfaces.",
+      "Intaglio green is both the plate color and the single action color.",
+      "Burgundy means a critical problem (reused or weak) and gold means old. Neither is decoration.",
+      "One shared rosette geometry at every size, from a 28px meter to a 360px unlock seal.",
+      "Flat surfaces. Depth comes from paper versus surface versus plate, not shadows.",
+      "Desktop and phone are equal: the rail becomes a top bar plus a bottom nav."
+    ],
+    "rules": [
+      {
+        "name": "The Meaning-Only Ink Rule",
+        "body": "Burgundy and gold appear only where a password has a problem: strands, tags, filter counts, issue pills. A screen with a healthy vault shows neither, apart from the gold rosette ring.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Active Color Rule",
+        "body": "Open Row (active) is used for the expanded credential row and nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status-Never-By-Color-Alone Rule",
+        "body": "Every tone is paired with a word: a tag, a chip label, or a legend key. The health seal also carries problems in its shape, as the open sector at its top, so color is never the only signal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "Atkinson Hyperlegible Mono is used only for secrets and figures, never for labels or prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Microtext Is Ornament Rule",
+        "body": "Microtext is an aria-hidden, user-select-none rule in Plate Microtext green on the plate. It never carries information. Readable text never goes below 0.75rem.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Surfaces rest flat behind a 1px hairline. A shadow is allowed only for something newly placed over the list, and it is always soft and intaglio-tinted, never a hard offset.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw every strength or health indicator with the shared rosette geometry and `rosetteFor()`, never a bar or a percentage ring.",
+      "**Do** end every credential row with a visible Copiar button (at least 40px tall, 48px on phone) that confirms in place and announces through a live region.",
+      "**Do** set passwords, counts, scores and timers in Atkinson Hyperlegible Mono with tabular figures.",
+      "**Do** pair every burgundy or gold signal with a Spanish word (tag, chip label or legend key).",
+      "**Do** keep touch targets at 44px or more and keep the steel 2px focus outline (on-intaglio on the plate).",
+      "**Do** expand detail in place inside the row, tinted Open Row.",
+      "**Do** keep healthy rows free of status pills, and write ages in full words.",
+      "**Do** use the shared ease-out `cubic-bezier(0.16, 1, 0.3, 1)`: 160ms for state, 120ms for press, 240 to 280ms for reveals. Collapse all of it under reduced motion."
+    ],
+    "donts": [
+      "**Don't** use a green/amber/red strength bar or any traffic-light meter.",
+      "**Don't** dash rosette strands. Problems show as the seal's open sector, never as a broken line style.",
+      "**Don't** warm the ground toward cream or beige. The paper stays a cool green-grey (#e9eee6).",
+      "**Don't** use burgundy or gold decoratively, or set gold (#c9a227) as text.",
+      "**Don't** put information in microtext, or shrink readable text below 0.75rem.",
+      "**Don't** mark unavailable navigation with opacity. Use on-intaglio-soft plus a visible \"Pronto\" label.",
+      "**Don't** add hard offset shadows, or shadows on resting surfaces.",
+      "**Don't** open a credential in a side panel or modal when it can expand in place.",
+      "**Don't** use icon fonts or glyph characters as icons. Extend the authored 24px, 1.6-stroke set."
+    ]
+  }
+}
