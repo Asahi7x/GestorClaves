@@ -1,0 +1,58 @@
+<div class="page">
+  <header class="page-head">
+    <h1>Generador</h1>
+    <p class="page-lead">Contraseñas aleatorias creadas en tu navegador con el generador criptográfico. No se guardan hasta que tú lo decidas.</p>
+  </header>
+
+  <section class="plate" aria-label="Contraseña generada">
+    <div class="output">
+      <p class="pw"><app-password-text [value]="password()" /></p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" (click)="copy()">
+          <app-icon [name]="copied() ? 'check' : 'copy'" [size]="18" /> {{ copied() ? 'Copiada' : 'Copiar' }}
+        </button>
+        <button type="button" class="btn btn-ghost" (click)="regenerate()">
+          <app-icon name="dice" [size]="18" /> Generar otra
+        </button>
+        <button type="button" class="btn btn-ghost" (click)="saveToVault()">
+          <app-icon name="vault" [size]="18" /> Guardar en la bóveda
+        </button>
+      </div>
+    </div>
+    <div class="meter">
+      <app-rosette [strands]="strands()" [lobes]="shape().lobes" [bands]="shape().bands" [size]="120" [weight]="0.9" />
+      <p><strong>{{ level() }}</strong><br /><span class="data">{{ strength().bits }} bits</span></p>
+    </div>
+  </section>
+
+  <form class="panel options" [formGroup]="form" (submit)="$event.preventDefault()">
+    <div class="form-row">
+      <div class="length-head">
+        <label for="g-length">Longitud</label>
+        <output for="g-length" class="data length-value">{{ length() }}</output>
+      </div>
+      <input id="g-length" type="range" min="8" max="64" step="1" formControlName="length" aria-describedby="g-length-hint" />
+      <p class="hint" id="g-length-hint">Con 16 o más caracteres variados es prácticamente imposible de adivinar.</p>
+    </div>
+
+    <fieldset>
+      <legend class="label">Caracteres</legend>
+      <div class="sets">
+        @for (s of sets; track s.key) {
+          <label class="toggle">
+            <input type="checkbox" [formControlName]="s.key" />
+            <span>{{ s.label }} <span class="sample data">{{ s.sample }}</span></span>
+          </label>
+        }
+      </div>
+      @if (noneSelected()) {
+        <p class="error" role="status">Elige al menos un tipo. Mientras tanto se usan minúsculas.</p>
+      }
+    </fieldset>
+
+    <label class="check">
+      <input type="checkbox" formControlName="avoidAmbiguous" />
+      <span>Evitar caracteres que se confunden (0 y O, 1 y l), útil si la vas a escribir a mano.</span>
+    </label>
+  </form>
+</div>
