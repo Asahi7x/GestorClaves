@@ -1,0 +1,62 @@
+<div class="line">
+  <app-rosette [strands]="strands()" [lobes]="shape().lobes" [bands]="shape().bands" [size]="40" [weight]="1.1" />
+  <div class="what">
+    <p class="service">{{ item().service }} <span class="user">{{ item().username }}</span></p>
+    <p class="reason">{{ reason() }}</p>
+  </div>
+  @if (!open()) {
+    <button type="button" class="btn btn-ghost fix-btn" (click)="start()">
+      <app-icon name="refresh" [size]="18" /> Cambiar
+    </button>
+  }
+</div>
+
+@if (open()) {
+  <ol class="steps">
+    <li>
+      <span class="step-n data" aria-hidden="true">1</span>
+      <div>
+        <p class="step-title">Copia una contraseña nueva</p>
+        <p class="candidate"><app-password-text [value]="candidate()" /></p>
+        <app-strength-meter [password]="candidate()" />
+        <div class="step-actions">
+          <button type="button" class="btn btn-primary btn-sm" (click)="copy()">
+            <app-icon [name]="copied() ? 'check' : 'copy'" [size]="16" /> {{ copied() ? 'Copiada' : 'Copiar' }}
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="regenerate()">
+            <app-icon name="dice" [size]="16" /> Otra
+          </button>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="step-n data" aria-hidden="true">2</span>
+      <div>
+        <p class="step-title">Cámbiala en {{ item().service }}</p>
+        @if (item().url) {
+          <a class="text-link" [href]="'https://' + item().url" target="_blank" rel="noopener noreferrer">
+            Abrir {{ item().url }} <app-icon name="external" [size]="14" /><span class="sr-only"> (se abre en otra pestaña)</span>
+          </a>
+        } @else {
+          <p class="hint">Entra al sitio y busca «Cambiar contraseña» en tu perfil o en seguridad.</p>
+        }
+      </div>
+    </li>
+    <li>
+      <span class="step-n data" aria-hidden="true">3</span>
+      <div>
+        <p class="step-title">Guárdala aquí cuando el sitio la acepte</p>
+        <div class="step-actions">
+          <button type="button" class="btn btn-primary btn-sm" [disabled]="busy() || !candidateOk()" (click)="save()">
+            <app-icon name="check" [size]="16" /> {{ busy() ? 'Cifrando…' : 'Guardar en la bóveda' }}
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" (click)="open.set(false)">Ahora no</button>
+          <a class="text-link small" routerLink="/boveda" [queryParams]="{ abrir: item().id }">Ver en la bóveda</a>
+        </div>
+        @if (error()) {
+          <p class="alert" role="alert"><app-icon name="alert" [size]="18" /> {{ error() }}</p>
+        }
+      </div>
+    </li>
+  </ol>
+}

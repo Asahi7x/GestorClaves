@@ -1,0 +1,59 @@
+<div class="page">
+  <section class="seal-band" aria-labelledby="health-h1">
+    <div class="seal">
+      <app-rosette
+        [strands]="strands()"
+        [lobes]="lobes()"
+        [bands]="3"
+        [size]="260"
+        [weight]="0.9"
+        [broken]="true"
+        [label]="'Roseta de salud: ' + vault.score() + ' de 100'"
+      />
+    </div>
+    <div class="seal-body">
+      <h1 id="health-h1">Salud de tus contraseñas: <span class="data">{{ vault.score() }}</span> de 100</h1>
+      <p class="verdict">{{ verdict() }}</p>
+      @if (vault.needsAttention()) {
+        <ul class="tally" aria-label="Resumen de problemas">
+          <li class="t-crit"><span class="data">{{ counts().reutilizada }}</span> reutilizadas</li>
+          <li class="t-crit"><span class="data">{{ counts().debil }}</span> débiles</li>
+          <li class="t-old"><span class="data">{{ counts().antigua }}</span> con más de un año</li>
+        </ul>
+      }
+      <p class="hint">Este análisis ocurre solo en tu navegador: el servidor nunca ve tus contraseñas.</p>
+    </div>
+  </section>
+
+  @for (group of groups(); track group.issue) {
+    <section class="group" [attr.aria-labelledby]="'g-' + group.issue">
+      <div class="group-head">
+        <h2 [id]="'g-' + group.issue">{{ group.title }} <span class="count data" [class.count-old]="group.issue === 'antigua'">{{ group.items.length }}</span></h2>
+        <p class="hint">{{ group.why }}</p>
+      </div>
+      <div class="group-list">
+        @for (entry of group.items; track entry.item.id) {
+          <app-health-fix [item]="entry.item" [primary]="group.issue" [sharedWith]="entry.sharedWith" />
+        }
+      </div>
+    </section>
+  } @empty {
+    @if (vault.credentials().length) {
+      <div class="panel all-good">
+        <app-icon name="shield" [size]="28" />
+        <div>
+          <h2>Todo en orden</h2>
+          <p class="hint">Vuelve cuando agregues credenciales nuevas: la roseta se revisa cada vez que abres la bóveda.</p>
+        </div>
+      </div>
+    } @else {
+      <div class="panel all-good">
+        <div>
+          <h2>Aún no hay nada que revisar</h2>
+          <p class="hint">Guarda tus primeras credenciales y aquí aparecerán las que conviene mejorar.</p>
+          <a class="btn btn-primary" routerLink="/boveda">Ir a la bóveda</a>
+        </div>
+      </div>
+    }
+  }
+</div>

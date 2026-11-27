@@ -1,0 +1,39 @@
+:host { display: block; }
+
+.seal-band {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center;
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius);
+  padding: 28px 36px;
+}
+.seal { display: grid; place-items: center; }
+h1 { margin: 0; font-size: 2rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.verdict { margin: 10px 0 0; font-size: 1.125rem; max-width: 52ch; }
+.tally { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.tally li { display: inline-flex; align-items: baseline; gap: 6px; color: var(--ink-soft); }
+.tally .data { font-size: 1.5rem; font-weight: 700; }
+.t-crit .data { color: var(--burgundy-ink); }
+.t-old .data { color: var(--gold-ink); }
+.seal-band .hint { margin-top: 16px; }
+
+.group { display: grid; gap: 10px; }
+.group-head h2 { margin: 0; font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.count { font-size: 0.875rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; background: var(--burgundy-tint); color: var(--burgundy-ink); }
+.count-old { background: var(--gold-tint); color: var(--gold-ink); }
+.group-head .hint { margin-top: 2px; }
+.group-list { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; }
+
+.all-good { display: flex; gap: 16px; align-items: flex-start; color: var(--ok-ink); }
+.all-good h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; color: var(--ink); }
+.all-good .btn { margin-top: 14px; }
+
+@media (max-width: 860px) {
+  .seal-band { grid-template-columns: 96px minmax(0, 1fr); padding: 16px 14px; gap: 8px 14px; align-items: start; }
+  .seal ::ng-deep svg { width: 96px; height: 96px; }
+  .seal-body { display: contents; }
+  h1 { grid-column: 2; align-self: center; font-size: 1.1875rem; line-height: 1.25; }
+  .verdict, .tally, .seal-band .hint { grid-column: 1 / -1; }
+  .verdict { font-size: 0.9375rem; margin-top: 4px; }
+  .tally { margin-top: 6px; gap: 4px 16px; }
+  .tally .data { font-size: 1.25rem; }
+  .seal-band .hint { margin-top: 4px; }
+}
