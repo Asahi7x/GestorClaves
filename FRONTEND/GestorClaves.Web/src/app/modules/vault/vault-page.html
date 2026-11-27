@@ -1,129 +1,119 @@
-<div class="app">
-  <aside class="rail" aria-label="Navegación principal">
-    <p class="brand">GestorClaves</p>
-    <p class="microtext rail-micro" aria-hidden="true">{{ 'GESTORCLAVES · BÓVEDA PERSONAL · '.repeat(6) }}</p>
-    <nav>
-      <ul class="nav">
-        @for (item of nav; track item.label) {
-          <li>
-            @if (item.active) {
-              <a class="nav-item is-active" aria-current="page" routerLink="/boveda">
-                <app-icon [name]="item.icon" /> {{ item.label }}
-                <span class="nav-count data">{{ vault.credentials().length }}</span>
-              </a>
-            } @else {
-              <span class="nav-item is-soon">
-                <app-icon [name]="item.icon" /> {{ item.label }}
-                <span class="soon">Pronto</span>
-              </span>
-            }
-          </li>
-        }
-      </ul>
-    </nav>
-    <div class="autolock">
-      <p>Se bloquea en <span class="count">{{ countdown() }}</span> sin actividad.</p>
-      <button type="button" class="lock-btn" (click)="lock()">
-        <app-icon name="lock" [size]="18" /> Bloquear ahora
-      </button>
+<div class="page">
+  <h1 class="sr-only">Bóveda</h1>
+  <div class="toolbar">
+    <div class="search">
+      <label for="search" class="sr-only">Buscar credenciales</label>
+      <app-icon name="search" class="search-icon" />
+      <input
+        #search
+        id="search"
+        class="field"
+        type="search"
+        autocomplete="off"
+        [placeholder]="'Buscar en ' + vault.credentials().length + ' credenciales'"
+        [value]="query()"
+        (input)="setQuery($event)"
+        [disabled]="empty()"
+      />
+      <kbd class="data" aria-hidden="true">/</kbd>
     </div>
-  </aside>
-
-  <header class="topbar">
-    <p class="brand">GestorClaves</p>
-    <button type="button" class="lock-btn" (click)="lock()">
-      <app-icon name="lock" [size]="18" /> Bloquear
+    <button type="button" class="btn btn-primary" (click)="startAdd()" [attr.aria-expanded]="adding()">
+      <app-icon name="plus" [size]="18" /> <span class="add-label">Nueva credencial</span>
     </button>
-  </header>
+  </div>
 
-  <main class="main">
-    <h1 class="sr-only">Bóveda</h1>
-    <div class="toolbar">
-      <div class="search">
-        <label for="search" class="sr-only">Buscar credenciales</label>
-        <app-icon name="search" class="search-icon" />
-        <input
-          #search
-          id="search"
-          class="field"
-          type="search"
-          autocomplete="off"
-          [placeholder]="'Buscar en ' + vault.credentials().length + ' credenciales'"
-          [value]="query()"
-          (input)="setQuery($event)"
-        />
-        <kbd class="data" aria-hidden="true">/</kbd>
+  @if (adding()) {
+    <app-credential-form [initial]="addInitial()" [busy]="busy()" [error]="error()" (saved)="save($event)" (cancel)="adding.set(false)" />
+  }
+
+  @switch (vault.state()) {
+    @case ('error') {
+      <div class="panel state-panel" role="alert">
+        <p class="state-title">No se pudo abrir la bóveda.</p>
+        <p class="hint">Revisa tu conexión. Tus datos siguen cifrados y a salvo.</p>
+        <button type="button" class="btn btn-ghost" (click)="retry()"><app-icon name="refresh" [size]="18" /> Reintentar</button>
       </div>
-      <button type="button" class="btn btn-primary" (click)="adding.set(true)" [attr.aria-expanded]="adding()">
-        <app-icon name="plus" [size]="18" /> <span class="add-label">Nueva credencial</span>
-      </button>
-    </div>
-
-    @if (adding()) {
-      <app-new-credential (saved)="save($event)" (cancel)="adding.set(false)" />
     }
-
-    <section class="health" aria-labelledby="health-title">
-      <div class="seal">
-        <app-rosette
-          [strands]="vault.strands()"
-          [lobes]="lobes()"
-          [bands]="3"
-          [size]="196"
-          [weight]="0.9"
-          [broken]="true"
-          [label]="'Roseta de salud: ' + vault.score() + ' de 100'"
-        />
+    @case ('loading') {
+      <div class="panel state-panel" role="status">
+        <app-rosette [strands]="loadingStrands" [lobes]="6" [bands]="2" [size]="72" [draw]="true" />
+        <p class="state-title">Descifrando tu bóveda…</p>
       </div>
-      <div class="health-body">
-        <h2 id="health-title">Salud de la bóveda: <span class="data">{{ vault.score() }}</span> de 100</h2>
-        <p class="verdict">{{ verdict() }}</p>
-        <p class="legend">
-          Cada línea de la roseta es una credencial:
-          <span class="key key-ok">bien</span>
-          <span class="key key-crit">reutilizada o débil</span>
-          <span class="key key-old">antigua</span>
-        </p>
-        <div class="filters" role="group" aria-label="Filtrar por problema">
-          @for (f of filters(); track f.id) {
-            <button
-              type="button"
-              [class]="'chip chip-' + f.id"
-              [attr.aria-pressed]="filter() === f.id"
-              (click)="filter.set(f.id)"
-            >
-              {{ f.label }} <span class="data">{{ f.count }}</span>
-            </button>
-          }
-        </div>
-      </div>
-    </section>
-
-    <section class="list" aria-label="Credenciales">
-      <div class="list-head" aria-hidden="true">
-        <span></span><span>Servicio</span><span class="col-pw">Contraseña</span><span>Estado</span><span class="col-age">Cambiada</span>
-      </div>
-      @for (c of visible(); track c.id) {
-        <app-credential-row [item]="c" [open]="openId() === c.id" (toggle)="toggle(c.id)" />
-      } @empty {
-        <div class="empty">
-          <p class="empty-title">Ninguna credencial coincide.</p>
-          <p>Prueba otra búsqueda o vuelve a ver todas las credenciales.</p>
-          <button type="button" class="btn btn-ghost" (click)="query.set(''); filter.set('todas')">Ver todas</button>
-        </div>
-      }
-    </section>
-  </main>
-
-  <nav class="bottombar" aria-label="Navegación principal">
-    @for (item of nav.slice(0, 4); track item.label) {
-      @if (item.active) {
-        <a class="tab is-active" aria-current="page" routerLink="/boveda"><app-icon [name]="item.icon" /> {{ item.label }}</a>
+    }
+    @default {
+      @if (empty()) {
+        @if (!adding()) {
+          <div class="panel empty-vault">
+            <app-rosette class="ghost" [strands]="ghostStrands" [lobes]="5" [bands]="3" [size]="160" [weight]="0.8" />
+            <div>
+              <h2>Tu bóveda está vacía</h2>
+              <p class="hint">Agrega tu primera contraseña. Cada credencial que guardes será una línea más en la roseta de salud.</p>
+              <div class="empty-actions">
+                <button type="button" class="btn btn-primary" (click)="startAdd()"><app-icon name="plus" [size]="18" /> Agregar la primera</button>
+                @if (demo) {
+                  <button type="button" class="btn btn-ghost" [disabled]="seeding()" (click)="seed()">
+                    {{ seeding() ? 'Cifrando ejemplos…' : 'Cargar datos de ejemplo' }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        }
       } @else {
-        <span class="tab is-soon"><app-icon [name]="item.icon" /> {{ item.label }}<span class="tab-soon">Pronto</span></span>
+        @if (vault.unreadable()) {
+          <p class="alert" role="alert">
+            <app-icon name="alert" [size]="18" />
+            {{ vault.unreadable() }} {{ vault.unreadable() === 1 ? 'credencial no se pudo descifrar' : 'credenciales no se pudieron descifrar' }}.
+            Puede que estén dañadas; no se muestran.
+          </p>
+        }
+
+        <section class="health" aria-labelledby="health-title">
+          <div class="seal">
+            <app-rosette
+              [strands]="vault.strands()"
+              [lobes]="lobes()"
+              [bands]="3"
+              [size]="196"
+              [weight]="0.9"
+              [broken]="true"
+              [label]="'Roseta de salud: ' + vault.score() + ' de 100'"
+            />
+          </div>
+          <div class="health-body">
+            <h2 id="health-title">Salud de la bóveda: <span class="data">{{ vault.score() }}</span> de 100</h2>
+            <p class="verdict">{{ verdict() }}</p>
+            <p class="legend">
+              Cada línea de la roseta es una credencial:
+              <span class="key key-ok">bien</span>
+              <span class="key key-crit">reutilizada o débil</span>
+              <span class="key key-old">antigua</span>
+            </p>
+            <div class="filters" role="group" aria-label="Filtrar por problema">
+              @for (f of filters(); track f.id) {
+                <button type="button" [class]="'chip chip-' + f.id" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
+                  {{ f.label }} <span class="data">{{ f.count }}</span>
+                </button>
+              }
+            </div>
+          </div>
+        </section>
+
+        <section class="list" aria-label="Credenciales">
+          <div class="list-head" aria-hidden="true">
+            <span></span><span>Servicio</span><span class="col-pw">Contraseña</span><span>Estado</span><span class="col-age">Cambiada</span>
+          </div>
+          @for (c of visible(); track c.id) {
+            <app-credential-row [item]="c" [open]="openId() === c.id" (toggle)="toggle(c.id)" (removed)="openId.set(null)" />
+          } @empty {
+            <div class="empty">
+              <p class="empty-title">Ninguna credencial coincide.</p>
+              <p>Prueba otra búsqueda o vuelve a ver todas las credenciales.</p>
+              <button type="button" class="btn btn-ghost" (click)="query.set(''); filter.set('todas')">Ver todas</button>
+            </div>
+          }
+        </section>
       }
     }
-  </nav>
-
-  <p class="sr-only" aria-live="polite">{{ clipboard.announcement() }}</p>
+  }
 </div>
