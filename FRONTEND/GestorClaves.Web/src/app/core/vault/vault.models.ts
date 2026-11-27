@@ -1,24 +1,30 @@
 import { StrengthResult } from '../crypto/strength';
 
-export type Category = 'finanzas' | 'correo' | 'trabajo' | 'ocio' | 'gobierno' | 'compras';
-
-export interface Credential {
-  id: string;
+/** What gets encrypted for each item. The server never sees any of it. */
+export interface CredentialSecret {
   service: string;
   username: string;
   password: string;
   url: string;
-  category: Category;
-  /** Epoch milliseconds of the last password change. */
-  changedAt: number;
+  notes: string;
+  /** Epoch ms of the last password change (editing other fields does not reset it). */
+  passwordChangedAt: number;
 }
+
+export interface Credential extends CredentialSecret {
+  id: string;
+  revision: number;
+  updatedAt: string;
+}
+
+export type CredentialInput = Omit<CredentialSecret, 'passwordChangedAt'>;
 
 export type Issue = 'reutilizada' | 'debil' | 'antigua';
 
 export interface CredentialView extends Credential {
   strength: StrengthResult;
   issues: Issue[];
-  /** Days since the last change. */
+  /** Days since the last password change. */
   ageDays: number;
   /** 0–1: how healthy this single credential is. */
   health: number;
@@ -30,15 +36,6 @@ export const ISSUE_LABEL: Record<Issue, string> = {
   reutilizada: 'Reutilizada',
   debil: 'Débil',
   antigua: 'Más de un año sin cambiar',
-};
-
-export const CATEGORY_LABEL: Record<Category, string> = {
-  finanzas: 'Finanzas',
-  correo: 'Correo',
-  trabajo: 'Trabajo',
-  ocio: 'Ocio',
-  gobierno: 'Gobierno',
-  compras: 'Compras',
 };
 
 export function toneOf(issues: Issue[]): Tone {
