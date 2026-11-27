@@ -27,7 +27,7 @@
   padding: 24px 32px;
 }
 .seal { display: grid; place-items: center; padding: 4px; }
-h2 { margin: 0; font-size: 1.625rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; }
+h2 { margin: 0; font-size: 1.75rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; }
 .verdict { margin: 6px 0 0; font-size: 1.0625rem; }
 .legend { margin: 10px 0 0; color: var(--ink-soft); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
 .key { display: inline-flex; align-items: center; gap: 6px; }

@@ -40,12 +40,12 @@
       </div>
 
       <label class="check">
-        <input type="checkbox" formControlName="understood" [attr.aria-invalid]="invalid('understood')" />
+        <input type="checkbox" formControlName="understood" [attr.aria-invalid]="invalid('understood')" [attr.aria-describedby]="invalid('understood') ? 'r-understood-err' : null" />
         <span>Entiendo que nadie puede ver ni restablecer mi contraseña maestra. Si la olvido, solo podré entrar con mi código
           de recuperación.</span>
       </label>
       @if (invalid('understood')) {
-        <p class="error">Confirma que lo entiendes para continuar.</p>
+        <p class="error" id="r-understood-err">Confirma que lo entiendes para continuar.</p>
       }
 
       @if (error()) {

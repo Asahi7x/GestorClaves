@@ -48,6 +48,11 @@ export class HealthFix {
         return `No la cambias desde ${formatAge(item.ageDays)}. Cambiarla limita el daño de filtraciones antiguas.`;
     }
   });
+  protected readonly also = computed(() =>
+    this.item()
+      .issues.filter((i) => i !== this.primary())
+      .map((i) => (i === 'debil' ? 'también débil' : i === 'antigua' ? 'también antigua' : 'también reutilizada')),
+  );
   protected readonly candidateOk = computed(() => estimateStrength(this.candidate()).bits >= 60);
 
   protected start(): void {

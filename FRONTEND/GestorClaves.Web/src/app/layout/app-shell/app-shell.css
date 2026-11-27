@@ -53,7 +53,7 @@
 }
 
 @media (max-width: 860px) {
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; }
   .rail { display: none; }
   .topbar {
     display: flex; align-items: center; justify-content: space-between;

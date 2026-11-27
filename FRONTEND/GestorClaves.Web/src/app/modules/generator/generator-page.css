@@ -11,7 +11,8 @@
 .meter p { margin: 0; }
 .meter strong { color: var(--ink); font-size: 1.0625rem; }
 
-.options { display: grid; gap: 22px; max-width: 720px; }
+.options { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 22px 40px; align-items: start; }
+.options .check { grid-column: 1 / -1; }
 .length-head { display: flex; justify-content: space-between; align-items: baseline; }
 .length-value { font-size: 1.5rem; font-weight: 700; color: var(--intaglio); }
 input[type='range'] { width: 100%; accent-color: var(--intaglio); height: 32px; cursor: pointer; }
@@ -36,4 +37,5 @@ legend { padding: 0; margin-bottom: 10px; }
   .meter ::ng-deep svg { width: 64px; height: 64px; }
   .actions .btn { flex: 1 1 auto; }
   .sets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .options { grid-template-columns: 1fr; }
 }

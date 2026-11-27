@@ -15,15 +15,15 @@
 
       <div class="form-row">
         <label for="rc-code">Código de recuperación</label>
-        <input id="rc-code" class="field data code-input" autocomplete="off" autocapitalize="characters" spellcheck="false"
-          placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" formControlName="code"
-          [attr.aria-invalid]="invalid('code')" [attr.aria-describedby]="invalid('code') ? 'rc-code-err' : 'rc-code-hint'" />
+        <textarea id="rc-code" class="field data code-input" rows="2" autocomplete="off" autocapitalize="characters" spellcheck="false"
+          placeholder="XXXX XXXX XXXX XXXX&#10;XXXX XXXX XXXX XXXX" formControlName="code"
+          [attr.aria-invalid]="invalid('code')" [attr.aria-describedby]="invalid('code') ? 'rc-code-err' : 'rc-code-hint'"></textarea>
         @if (invalid('code')) {
           <p class="error" id="rc-code-err">
             {{ form.controls.code.hasError('required') ? 'Escribe tu código de recuperación.' : 'El código tiene 32 caracteres. Revisa que esté completo.' }}
           </p>
         } @else {
-          <p class="hint" id="rc-code-hint">No importan los guiones ni las mayúsculas.</p>
+          <p class="hint" id="rc-code-hint">Escríbelo en grupos de 4, como en tu hoja. No importan los espacios ni las mayúsculas.</p>
         }
       </div>
 

@@ -1,8 +1,15 @@
 <div class="unlock">
-  <section class="plate" [class.is-unlocking]="drawing()" aria-hidden="true">
-    <p class="microtext plate-micro">{{ micro }}</p>
+  <header class="plate" [class.is-unlocking]="drawing()">
+    <p class="microtext plate-micro" aria-hidden="true">{{ micro }}</p>
+    <div class="plate-mark" aria-hidden="true">
+      @if (drawing()) {
+        <app-rosette [strands]="markStrands" [lobes]="6" [bands]="2" [size]="56" [weight]="1.2" [draw]="true" />
+      } @else {
+        <app-rosette [strands]="markStrands" [lobes]="6" [bands]="2" [size]="56" [weight]="1.2" />
+      }
+    </div>
     <p class="plate-brand">GestorClaves</p>
-    <div class="plate-seal">
+    <div class="plate-seal" aria-hidden="true">
       @if (drawing()) {
         <app-rosette [strands]="strands" [lobes]="9" [bands]="3" [size]="360" [weight]="1.1" [draw]="true" />
       } @else {
@@ -10,8 +17,8 @@
       }
     </div>
     <p class="plate-line">{{ caption() }}</p>
-    <p class="microtext plate-micro">{{ microAlt }}</p>
-  </section>
+    <p class="microtext plate-micro" aria-hidden="true">{{ microAlt }}</p>
+  </header>
 
   <main class="panel-side">
     <div class="panel-inner">

@@ -276,5 +276,5 @@ select.field { appearance: none; padding-right: 40px; background-image: linear-g
 
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9375rem; cursor: pointer; }
 .check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--intaglio); flex: none; cursor: pointer; }
-.code-input { letter-spacing: 0.06em; text-transform: uppercase; }
-.code-input::placeholder { text-transform: none; letter-spacing: 0.02em; }
+textarea.code-input { min-height: 0; resize: none; font-size: 1.125rem; line-height: 1.6; letter-spacing: 0.1em; text-transform: uppercase; word-spacing: 0.2em; }
+.code-input::placeholder { letter-spacing: 0.1em; }

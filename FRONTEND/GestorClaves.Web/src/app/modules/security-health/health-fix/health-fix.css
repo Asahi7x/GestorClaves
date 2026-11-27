@@ -8,6 +8,9 @@
 .user { font-weight: 400; color: var(--ink-soft); font-size: 0.875rem; margin-left: 6px; }
 .reason { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.9375rem; }
 .fix-btn { min-height: 40px; }
+.also { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.8125rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--burgundy-tint); color: var(--burgundy-ink); }
+.tag-old { background: var(--gold-tint); color: var(--gold-ink); }
 
 .steps { list-style: none; margin: 16px 0 4px 56px; padding: 0; display: grid; gap: 16px; animation: open 260ms var(--ease-out); }
 @keyframes open { from { opacity: 0; transform: translateY(-4px); } }

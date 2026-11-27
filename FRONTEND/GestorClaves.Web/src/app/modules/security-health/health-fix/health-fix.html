@@ -3,6 +3,13 @@
   <div class="what">
     <p class="service">{{ item().service }} <span class="user">{{ item().username }}</span></p>
     <p class="reason">{{ reason() }}</p>
+    @if (also().length) {
+      <p class="also">
+        @for (a of also(); track a) {
+          <span class="tag" [class.tag-old]="a === 'también antigua'">{{ a }}</span>
+        }
+      </p>
+    }
   </div>
   @if (!open()) {
     <button type="button" class="btn btn-ghost fix-btn" (click)="start()">

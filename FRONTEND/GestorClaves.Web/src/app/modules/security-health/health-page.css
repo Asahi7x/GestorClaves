@@ -6,10 +6,13 @@
   padding: 28px 36px;
 }
 .seal { display: grid; place-items: center; }
-h1 { margin: 0; font-size: 2rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { margin: 0; font-size: 1.75rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
 .verdict { margin: 10px 0 0; font-size: 1.125rem; max-width: 52ch; }
 .tally { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .tally li { display: inline-flex; align-items: baseline; gap: 6px; color: var(--ink-soft); }
+.tally .key { width: 16px; height: 0; border-top: 2px solid var(--burgundy); align-self: center; }
+.t-old .key { border-color: var(--gold); }
+.legend { margin: 10px 0 0; color: var(--ink-soft); font-size: 0.875rem; max-width: 60ch; }
 .tally .data { font-size: 1.5rem; font-weight: 700; }
 .t-crit .data { color: var(--burgundy-ink); }
 .t-old .data { color: var(--gold-ink); }
@@ -31,7 +34,8 @@ h1 { margin: 0; font-size: 2rem; line-height: 1.15; font-weight: 800; letter-spa
   .seal ::ng-deep svg { width: 96px; height: 96px; }
   .seal-body { display: contents; }
   h1 { grid-column: 2; align-self: center; font-size: 1.1875rem; line-height: 1.25; }
-  .verdict, .tally, .seal-band .hint { grid-column: 1 / -1; }
+  .verdict, .tally, .legend, .seal-band .hint { grid-column: 1 / -1; }
+  .legend { display: none; }
   .verdict { font-size: 0.9375rem; margin-top: 4px; }
   .tally { margin-top: 6px; gap: 4px 16px; }
   .tally .data { font-size: 1.25rem; }

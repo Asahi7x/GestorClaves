@@ -14,12 +14,15 @@
     <div class="seal-body">
       <h1 id="health-h1">Salud de tus contraseñas: <span class="data">{{ vault.score() }}</span> de 100</h1>
       <p class="verdict">{{ verdict() }}</p>
-      @if (vault.needsAttention()) {
-        <ul class="tally" aria-label="Resumen de problemas">
-          <li class="t-crit"><span class="data">{{ counts().reutilizada }}</span> reutilizadas</li>
-          <li class="t-crit"><span class="data">{{ counts().debil }}</span> débiles</li>
-          <li class="t-old"><span class="data">{{ counts().antigua }}</span> con más de un año</li>
+      @if (groups().length) {
+        <ul class="tally" aria-label="Arreglos pendientes por tipo">
+          @for (g of groups(); track g.issue) {
+            <li [class]="g.issue === 'antigua' ? 't-old' : 't-crit'">
+              <span class="key" aria-hidden="true"></span><span class="data">{{ g.items.length }}</span> {{ g.short }}
+            </li>
+          }
         </ul>
+        <p class="legend">Cada línea de la roseta es una credencial: verde si está bien, burdeos si está reutilizada o es débil, dorada si es antigua.</p>
       }
       <p class="hint">Este análisis ocurre solo en tu navegador: el servidor nunca ve tus contraseñas.</p>
     </div>

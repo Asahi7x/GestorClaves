@@ -15,6 +15,8 @@ export class AuthLayout {
   readonly drawing = input(false);
   readonly caption = input('Cada línea de esta roseta será una de tus contraseñas.');
   protected readonly strands: Tone[] = Array.from({ length: 12 }, () => 'ok');
+  /** Fewer strands for the phone band, so the seal stays line-drawn at 56px. */
+  protected readonly markStrands: Tone[] = ['ok', 'ok', 'ok'];
   protected readonly micro = 'GESTORCLAVES · BÓVEDA PERSONAL · '.repeat(12);
   protected readonly microAlt = 'BÓVEDA PERSONAL · GESTORCLAVES · '.repeat(12);
 }

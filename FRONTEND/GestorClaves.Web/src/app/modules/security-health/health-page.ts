@@ -9,14 +9,15 @@ import { HealthFix } from './health-fix/health-fix';
 interface FixGroup {
   issue: Issue;
   title: string;
+  short: string;
   why: string;
   items: { item: CredentialView; sharedWith: string[] }[];
 }
 
 const GROUPS: Omit<FixGroup, 'items'>[] = [
-  { issue: 'reutilizada', title: 'Contraseñas reutilizadas', why: 'Son las más urgentes: una filtración en un sitio abre todos los demás.' },
-  { issue: 'debil', title: 'Contraseñas débiles', why: 'Son cortas o predecibles. Una generada de 20 caracteres resuelve el problema.' },
-  { issue: 'antigua', title: 'Más de un año sin cambiar', why: 'Son fuertes, pero llevan tiempo expuestas a posibles filtraciones.' },
+  { issue: 'reutilizada', title: 'Contraseñas reutilizadas', short: 'reutilizadas', why: 'Son las más urgentes: una filtración en un sitio abre todos los demás.' },
+  { issue: 'debil', title: 'Contraseñas débiles', short: 'débiles', why: 'Son cortas o predecibles. Una generada de 20 caracteres resuelve el problema.' },
+  { issue: 'antigua', title: 'Más de un año sin cambiar', short: 'con más de un año', why: 'Son fuertes, pero llevan tiempo expuestas a posibles filtraciones.' },
 ];
 
 @Component({
@@ -30,7 +31,6 @@ export class HealthPage {
   protected readonly vault = inject(VaultStore);
 
   protected readonly lobes = computed(() => 4 + Math.round(this.vault.score() / 14));
-  protected readonly counts = computed(() => this.vault.issueCounts());
   protected readonly strands = computed<Tone[]>(() => (this.vault.strands().length ? this.vault.strands() : ['ok']));
 
   /** Each credential appears once, under its most serious problem. */
