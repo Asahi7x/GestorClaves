@@ -1,0 +1,70 @@
+<div class="page">
+  <header class="page-head head-row">
+    <div>
+      <h1>Actividad</h1>
+      <p class="page-lead">Lo que pasó en tu cuenta. El servidor solo registra qué ocurrió y cuándo: nunca nombres ni contraseñas.</p>
+    </div>
+    <button type="button" class="btn btn-ghost" (click)="refresh()" [disabled]="activity.state() === 'loading'">
+      <app-icon name="refresh" [size]="18" /> Actualizar
+    </button>
+  </header>
+
+  @if (failedRecently()) {
+    <p class="alert" role="status">
+      <app-icon name="alert" [size]="18" />
+      <span>
+        {{ failedRecently() === 1 ? 'Hubo 1 intento fallido' : 'Hubo ' + failedRecently() + ' intentos fallidos' }} de desbloqueo en las últimas
+        24 horas. Si no fuiste tú, cambia tu contraseña maestra en <a routerLink="/ajustes">Ajustes</a>.
+      </span>
+    </p>
+  }
+
+  <div class="filters" role="group" aria-label="Filtrar actividad">
+    @for (k of kinds; track k.id) {
+      <button type="button" class="chip" [attr.aria-pressed]="kind() === k.id" (click)="kind.set(k.id)">{{ k.label }}</button>
+    }
+  </div>
+
+  @switch (activity.state()) {
+    @case ('error') {
+      <div class="panel" role="alert">
+        <p class="empty-title">No se pudo cargar la actividad.</p>
+        <button type="button" class="btn btn-ghost" (click)="refresh()">Reintentar</button>
+      </div>
+    }
+    @case ('loading') {
+      @if (!days().length) {
+        <p class="hint" role="status">Cargando actividad…</p>
+      }
+    }
+  }
+
+  @for (day of days(); track day.label) {
+    <section class="day" [attr.aria-labelledby]="'d-' + $index">
+      <h2 [id]="'d-' + $index">{{ day.label }}</h2>
+      <ol class="events">
+        @for (row of day.rows; track row.id) {
+          <li class="event" [class.is-alert]="row.alert">
+            <span class="ev-icon"><app-icon [name]="row.icon" [size]="18" /></span>
+            <span class="ev-text">
+              @if (row.linkable) {
+                <a routerLink="/boveda" [queryParams]="{ abrir: row.itemId }">{{ row.text }}</a>
+              } @else {
+                {{ row.text }}
+              }
+              <span class="ev-device">{{ row.device }}</span>
+            </span>
+            <time class="ev-time">{{ row.time }}</time>
+          </li>
+        }
+      </ol>
+    </section>
+  } @empty {
+    @if (activity.state() === 'ready') {
+      <div class="panel">
+        <p class="empty-title">Nada por aquí.</p>
+        <p class="hint">{{ kind() === 'todo' ? 'Tu actividad aparecerá a medida que uses la bóveda.' : 'No hay eventos de este tipo.' }}</p>
+      </div>
+    }
+  }
+</div>

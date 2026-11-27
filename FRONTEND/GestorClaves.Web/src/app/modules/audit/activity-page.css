@@ -1,0 +1,37 @@
+:host { display: block; }
+
+.head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.alert a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1.5px solid var(--hairline); background: var(--surface); font-weight: 600; font-size: 0.9375rem;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.chip:hover { border-color: var(--intaglio); }
+.chip[aria-pressed='true'] { background: var(--intaglio); border-color: var(--intaglio); color: #fff; }
+
+.day h2 { margin: 0 0 8px; font-size: 0.9375rem; font-weight: 700; color: var(--ink-soft); }
+.events { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius); overflow: hidden; }
+.event {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  padding: 12px 20px; border-bottom: 1px solid var(--hairline-soft);
+}
+.event:last-child { border-bottom: 0; }
+.ev-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--intaglio); }
+.is-alert { background: var(--burgundy-tint); }
+.is-alert .ev-icon { background: var(--surface); color: var(--burgundy-ink); }
+.is-alert .ev-text { color: var(--burgundy-ink); font-weight: 600; }
+.ev-text { display: grid; min-width: 0; }
+.ev-text a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 3px; }
+.ev-text a:hover { text-decoration-color: var(--intaglio); }
+.ev-device { font-size: 0.8125rem; color: var(--ink-soft); font-weight: 400; }
+.ev-time { font-size: 0.875rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.empty-title { margin: 0 0 4px; font-weight: 700; }
+.panel .btn { margin-top: 12px; }
+
+@media (max-width: 700px) {
+  .head-row { flex-direction: column; }
+  .event { padding: 12px 14px; gap: 12px; }
+}
