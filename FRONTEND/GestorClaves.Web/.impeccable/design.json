@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T15:00:33.359Z",
+  "generatedAt": "2026-11-27T16:00:52.555Z",
   "title": "Design System: GestorClaves",
   "extensions": {
     "colorMeta": {
@@ -64,6 +64,21 @@
           "#edefed"
         ]
       },
+      "hairline-hover": {
+        "role": "neutral",
+        "displayName": "Hairline Hover",
+        "canonical": "#b4c2b8",
+        "tonalRamp": [
+          "#242925",
+          "#3b453e",
+          "#546458",
+          "#6c8473",
+          "#8a9e90",
+          "#acb9b0",
+          "#ced4d0",
+          "#eff1ef"
+        ]
+      },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
@@ -92,6 +107,21 @@
           "#9ea7a1",
           "#c6cdc8",
           "#ebf0ec"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder",
+        "canonical": "#5f6a62",
+        "tonalRamp": [
+          "#252826",
+          "#3d423f",
+          "#57605a",
+          "#717e75",
+          "#8e9991",
+          "#afb6b1",
+          "#cfd3d0",
+          "#eff0ef"
         ]
       },
       "muted-glyph": {
@@ -152,6 +182,21 @@
           "#83afa7",
           "#b0d3cc",
           "#daf5f0"
+        ]
+      },
+      "intaglio-disabled": {
+        "role": "primary",
+        "displayName": "Spent Intaglio",
+        "canonical": "#7d9590",
+        "tonalRamp": [
+          "#242928",
+          "#3b4543",
+          "#546461",
+          "#6c847f",
+          "#8a9e9a",
+          "#acb9b6",
+          "#ced4d3",
+          "#eff1f0"
         ]
       },
       "rail-rule": {
@@ -289,6 +334,21 @@
           "#f4eced"
         ]
       },
+      "burgundy-rule": {
+        "role": "secondary",
+        "displayName": "Burgundy Rule",
+        "canonical": "#e3b3ba",
+        "tonalRamp": [
+          "#321a1e",
+          "#572930",
+          "#813742",
+          "#ae4252",
+          "#c26673",
+          "#cf969e",
+          "#e0c2c6",
+          "#f4ebed"
+        ]
+      },
       "gold": {
         "role": "secondary",
         "displayName": "Seal Gold",
@@ -334,6 +394,21 @@
           "#f2efe3"
         ]
       },
+      "gold-rule": {
+        "role": "secondary",
+        "displayName": "Gold Rule",
+        "canonical": "#e2cf8a",
+        "tonalRamp": [
+          "#362f16",
+          "#5e5122",
+          "#8c772b",
+          "#bea032",
+          "#d0b658",
+          "#d8c88d",
+          "#e5dcbd",
+          "#f5f3ea"
+        ]
+      },
       "steel": {
         "role": "tertiary",
         "displayName": "Steel Blue",
@@ -348,16 +423,61 @@
           "#b2cfe5",
           "#dcf2ff"
         ]
+      },
+      "ok-ink": {
+        "role": "tertiary",
+        "displayName": "Confirmation Green",
+        "canonical": "#1f6650",
+        "tonalRamp": [
+          "#18342c",
+          "#255a4a",
+          "#31876c",
+          "#3ab690",
+          "#5fc9a8",
+          "#91d4bf",
+          "#c0e3d8",
+          "#ebf5f2"
+        ]
+      },
+      "ok-tint": {
+        "role": "tertiary",
+        "displayName": "Confirmation Tint",
+        "canonical": "#e1efe8",
+        "tonalRamp": [
+          "#1e2e26",
+          "#314f40",
+          "#43745c",
+          "#549b78",
+          "#76b294",
+          "#9fc6b3",
+          "#c7dbd1",
+          "#edf3f0"
+        ]
+      },
+      "ok-rule": {
+        "role": "tertiary",
+        "displayName": "Confirmation Rule",
+        "canonical": "#b9d6c8",
+        "tonalRamp": [
+          "#1f2d26",
+          "#334d40",
+          "#47715d",
+          "#599679",
+          "#7aae95",
+          "#a2c3b3",
+          "#c9dad1",
+          "#edf2f0"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Unlock heading only."
+        "purpose": "Every page title and the auth heading (1.75rem; 1.375rem on phone)."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "The health sentence over the vault."
+        "purpose": "Empty-vault heading."
       },
       "brand": {
         "displayName": "Brand",
@@ -365,27 +485,51 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Inline sheet titles."
+        "purpose": "Sheet titles, Salud group heads, all-good heading."
+      },
+      "panel-title": {
+        "displayName": "Panel Title",
+        "purpose": "Settings panel headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Health verdicts, state titles, meter level."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default reading text."
+        "purpose": "Default reading text; page leads in ink-soft at 62ch."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Form labels, buttons, chips, nav items."
+        "purpose": "Form labels, buttons, chips, toggle cards, nav items, alerts."
       },
       "small": {
         "displayName": "Small",
-        "purpose": "Usernames, ages, errors, notes."
+        "purpose": "Usernames, hints, errors, meter line, timestamps."
       },
       "caption": {
         "displayName": "Caption",
-        "purpose": "Column heads, detail terms, tags."
+        "purpose": "Column heads, detail terms, tags, device lines, step numbers."
+      },
+      "tab": {
+        "displayName": "Tab",
+        "purpose": "Bottom-bar labels and keyboard hint; the readable-text floor."
       },
       "data": {
         "displayName": "Data (Mono)",
         "purpose": "Passwords, counts, scores, bits, timers. Tabular figures."
+      },
+      "secret-display": {
+        "displayName": "Secret Display (Mono)",
+        "purpose": "Generator output only."
+      },
+      "figure": {
+        "displayName": "Figure (Mono)",
+        "purpose": "Salud tally counts and the generator length value."
+      },
+      "recovery-code": {
+        "displayName": "Recovery Code (Mono)",
+        "purpose": "Recovery code in four-character groups."
       },
       "microtext": {
         "displayName": "Microtext",
@@ -396,12 +540,17 @@
       {
         "name": "laid-sheet",
         "value": "0 8px 24px -12px rgb(15 59 58 / 0.22)",
-        "purpose": "Inline Nueva credencial sheet only."
+        "purpose": "Inline Nueva credencial sheet only; none in its compact in-row form."
       },
       {
         "name": "field-focus-halo",
         "value": "0 0 0 3px rgb(15 59 58 / 0.16)",
         "purpose": "Field focus, paired with an intaglio border."
+      },
+      {
+        "name": "certificate-frame",
+        "value": "inset 0 0 0 4px #ffffff, inset 0 0 0 5px #e2cf8a",
+        "purpose": "Double printed rule inside the recovery-code certificate; a border device, not elevation."
       }
     ],
     "motion": [
@@ -448,6 +597,10 @@
       {
         "name": "phone-row",
         "value": "700px"
+      },
+      {
+        "name": "narrow-code",
+        "value": "420px"
       }
     ]
   },
@@ -504,9 +657,49 @@
       "name": "Intaglio Rail",
       "kind": "nav",
       "refersTo": "nav-item",
-      "description": "Desktop navigation plate; the active item is paper showing through the plate.",
-      "html": "<nav class=\"ds-rail\" aria-label=\"Navegación principal\"><p class=\"ds-brand\">GestorClaves</p><p class=\"ds-micro\" aria-hidden=\"true\">GESTORCLAVES · BÓVEDA PERSONAL · GESTORCLAVES · BÓVEDA PERSONAL ·</p><a class=\"ds-nav is-active\" href=\"#\" aria-current=\"page\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v14H4zM12 15a3 3 0 100-6 3 3 0 000 6zM12 9V7.5M12 16.5V15M7 19v1.5M17 19v1.5\"/></svg> Bóveda <span class=\"c\">14</span></a><span class=\"ds-nav soon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l2-5 4 10 2-5h6\"/></svg> Salud <span class=\"p\">Pronto</span></span><button class=\"ds-lock\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3\"/></svg> Bloquear ahora</button></nav>",
-      "css": ".ds-rail{width:248px;box-sizing:border-box;background:var(--intaglio,#0f3b3a);color:var(--on-intaglio,#e4efea);padding:28px 18px 20px;display:grid;gap:2px;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);} .ds-brand{margin:0;font-weight:800;font-size:1.375rem;letter-spacing:-0.01em;} .ds-micro{margin:10px 0 28px;color:#8fb5ab;font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace;font-size:7px;letter-spacing:0.24em;line-height:1;white-space:nowrap;overflow:hidden;user-select:none;} .ds-nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--on-intaglio,#e4efea);text-decoration:none;font-size:0.9375rem;} .ds-nav.is-active{background:var(--paper,#e9eee6);color:var(--intaglio,#0f3b3a);font-weight:600;} .ds-nav .c{margin-left:auto;font-family:var(--font-data,'Atkinson Hyperlegible Mono',ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:0.8125rem;} .ds-nav.soon{color:var(--on-intaglio-soft,#a9c7bf);} .ds-nav .p{margin-left:auto;font-size:0.6875rem;letter-spacing:0.04em;border:1px solid #3d7a72;border-radius:999px;padding:1px 8px;} .ds-nav:focus-visible,.ds-lock:focus-visible{outline:2px solid var(--on-intaglio,#e4efea);outline-offset:2px;} .ds-lock{margin-top:20px;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3d7a72;background:transparent;color:var(--on-intaglio,#e4efea);font-weight:600;font-size:0.875rem;cursor:pointer;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:background-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-lock:hover{background:var(--intaglio-hi,#17504e);}"
+      "description": "Desktop navigation plate; the active item is paper showing through the plate. Bóveda carries a Mono count, Salud a burgundy pill with the number to fix; account, auto-lock and Bloquear sit at the bottom.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Navegación principal\"><p class=\"ds-brand\">GestorClaves</p><p class=\"ds-micro\" aria-hidden=\"true\">GESTORCLAVES · BÓVEDA PERSONAL · GESTORCLAVES · BÓVEDA PERSONAL ·</p><a class=\"ds-nav is-active\" href=\"#\" aria-current=\"page\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v14H4zM12 15a3 3 0 100-6 3 3 0 000 6z\"/></svg> Bóveda <span class=\"c\">14</span></a><a class=\"ds-nav\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h4l2-5 4 10 2-5h6\"/></svg> Salud <span class=\"c alert\" aria-label=\"4 por arreglar\">4</span></a><div class=\"ds-auto\"><p class=\"acc\">ana@ejemplo.com</p><p>Se bloquea en <span class=\"n\">4:52</span> sin actividad.</p><button class=\"ds-lock\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3\"/></svg> Bloquear ahora</button></div></nav>",
+      "css": ".ds-rail{width:248px;box-sizing:border-box;background:var(--intaglio,#0f3b3a);color:var(--on-intaglio,#e4efea);padding:28px 18px 20px;display:grid;gap:2px;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);} .ds-brand{margin:0;font-weight:800;font-size:1.375rem;letter-spacing:-0.01em;} .ds-micro{margin:10px 0 28px;color:#8fb5ab;font-family:'Atkinson Hyperlegible Mono',ui-monospace,monospace;font-size:7px;letter-spacing:0.24em;line-height:1;white-space:nowrap;overflow:hidden;user-select:none;} .ds-nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--on-intaglio,#e4efea);text-decoration:none;font-size:0.9375rem;transition:background-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-nav:hover{background:var(--intaglio-hi,#17504e);} .ds-nav.is-active{background:var(--paper,#e9eee6);color:var(--intaglio,#0f3b3a);font-weight:600;} .ds-nav .c{margin-left:auto;font-family:var(--font-data,'Atkinson Hyperlegible Mono',ui-monospace,monospace);font-variant-numeric:tabular-nums;font-size:0.8125rem;} .ds-nav .c.alert{min-width:24px;height:22px;padding:0 7px;box-sizing:border-box;border-radius:999px;display:grid;place-items:center;background:var(--burgundy,#b23a48);color:#fff;} .ds-auto{margin-top:20px;border-top:1px solid #2c6660;padding-top:16px;font-size:0.875rem;color:var(--on-intaglio-soft,#a9c7bf);} .ds-auto p{margin:0 0 10px;} .ds-auto .acc{color:var(--on-intaglio,#e4efea);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .ds-auto .n{color:var(--on-intaglio,#e4efea);font-weight:600;font-variant-numeric:tabular-nums;} .ds-nav:focus-visible,.ds-lock:focus-visible{outline:2px solid var(--on-intaglio,#e4efea);outline-offset:2px;} .ds-lock{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3d7a72;background:transparent;color:var(--on-intaglio,#e4efea);font-weight:600;font-size:0.875rem;cursor:pointer;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:background-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-lock:hover{background:var(--intaglio-hi,#17504e);}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Final irreversible confirmation only; the action that opens the confirmation is an outlined ghost with burgundy-ink text.",
+      "html": "<div style=\"display:flex;gap:10px;flex-wrap:wrap\"><button class=\"ds-btn-danger-ghost\">Eliminar cuenta</button><button class=\"ds-btn-danger\">Eliminar definitivamente</button></div>",
+      "css": ".ds-btn-danger,.ds-btn-danger-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid transparent;font-weight:600;font-size:0.9375rem;white-space:nowrap;cursor:pointer;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1),transform 120ms cubic-bezier(0.16,1,0.3,1);} .ds-btn-danger{background:var(--burgundy,#b23a48);color:#fff;} .ds-btn-danger:hover{background:var(--burgundy-ink,#8f2533);} .ds-btn-danger-ghost{background:var(--surface,#fff);border-color:var(--hairline,#cfd9d1);color:var(--burgundy-ink,#8f2533);} .ds-btn-danger-ghost:hover{border-color:var(--burgundy,#b23a48);} .ds-btn-danger:active,.ds-btn-danger-ghost:active{transform:scale(0.97);} .ds-btn-danger:focus-visible,.ds-btn-danger-ghost:focus-visible{outline:2px solid var(--steel,#3d6b8c);outline-offset:2px;}"
+    },
+    {
+      "name": "Alerts",
+      "kind": "card",
+      "refersTo": "alert",
+      "description": "Inline messages: error (burgundy), notice (gold), confirmation (green). Each carries words; tone is never the only signal.",
+      "html": "<div style=\"display:grid;gap:10px\"><p class=\"ds-alert\" role=\"alert\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4l9 16H3zM12 10v4M12 17v.5\"/></svg> No se pudo guardar. Inténtalo de nuevo.</p><p class=\"ds-alert info\" role=\"note\">Datos de demostración: nada sale de este navegador.</p><p class=\"ds-alert ok\" role=\"status\">Contraseña maestra cambiada.</p></div>",
+      "css": ".ds-alert{margin:0;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;border:1px solid #e3b3ba;background:var(--burgundy-tint,#f7e6e8);color:var(--burgundy-ink,#8f2533);font-size:0.9375rem;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);} .ds-alert svg{flex:none;margin-top:2px;} .ds-alert.info{border-color:#e2cf8a;background:var(--gold-tint,#f6efd5);color:var(--gold-ink,#6f5708);} .ds-alert.ok{border-color:#b9d6c8;background:var(--ok-tint,#e1efe8);color:var(--ok-ink,#1f6650);}"
+    },
+    {
+      "name": "Settings Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Hairlined white panel with a panel title and ink-soft lead; the danger variant takes a burgundy rule and title.",
+      "html": "<div style=\"display:grid;gap:16px\"><section class=\"ds-panel\"><h2 class=\"t\">Bloqueo y portapapeles</h2><p class=\"l\">Cuándo se bloquea la bóveda y cuánto dura lo copiado.</p></section><section class=\"ds-panel danger\"><h2 class=\"t\">Eliminar cuenta</h2><p class=\"l\">Borra la bóveda y todas sus credenciales. No se puede deshacer.</p></section></div>",
+      "css": ".ds-panel{background:var(--surface,#fff);border:1px solid var(--hairline,#cfd9d1);border-radius:10px;padding:24px;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);color:var(--ink,#1c1f24);} .ds-panel .t{margin:0 0 4px;font-size:1.125rem;font-weight:800;} .ds-panel .l{margin:0;color:var(--ink-soft,#4a544d);font-size:0.9375rem;} .ds-panel.danger{border-color:#e3b3ba;} .ds-panel.danger .t{color:var(--burgundy-ink,#8f2533);}"
+    },
+    {
+      "name": "Recovery Code",
+      "kind": "custom",
+      "refersTo": "recovery-plate",
+      "description": "Gold certificate holding the recovery code in Mono four-character groups, with copy, download and a saved checkbox.",
+      "html": "<div class=\"ds-rc\"><div class=\"plate\"><p class=\"code\" aria-label=\"Código de recuperación\"><span>K7QD</span><span>M2XP</span><span>9FHT</span><span>R4WN</span><span>B8LC</span><span>Z3VE</span><span>H6JA</span><span>Y5SU</span></p></div><div class=\"act\"><button class=\"b\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 9h10v11H9zM5 15V4h10\"/></svg> Copiar código</button><button class=\"b\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg> Descargar .txt</button></div><label class=\"chk\"><input type=\"checkbox\"> Guardé mi código de recuperación en un lugar seguro.</label></div>",
+      "css": ".ds-rc{display:grid;gap:14px;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);color:var(--ink,#1c1f24);} .ds-rc .plate{border:1px solid var(--gold,#c9a227);border-radius:10px;background:var(--gold-tint,#f6efd5);padding:18px 16px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #e2cf8a;} .ds-rc .code{margin:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:8px 16px;font-family:var(--font-data,'Atkinson Hyperlegible Mono',ui-monospace,monospace);font-size:1.3125rem;font-weight:600;letter-spacing:0.08em;} .ds-rc .act{display:flex;flex-wrap:wrap;gap:10px;} .ds-rc .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid transparent;font-weight:600;font-size:0.9375rem;white-space:nowrap;cursor:pointer;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);transition:background-color 160ms cubic-bezier(0.16,1,0.3,1),border-color 160ms cubic-bezier(0.16,1,0.3,1),transform 120ms cubic-bezier(0.16,1,0.3,1);background:var(--surface,#fff);border-color:var(--hairline,#cfd9d1);color:var(--ink,#1c1f24);} .ds-rc .b:hover{border-color:var(--intaglio,#0f3b3a);} .ds-rc .b:focus-visible{outline:2px solid var(--steel,#3d6b8c);outline-offset:2px;} .ds-rc .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer;} .ds-rc .chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--intaglio,#0f3b3a);flex:none;}"
+    },
+    {
+      "name": "Character-set Toggle",
+      "kind": "chip",
+      "refersTo": "toggle-card",
+      "description": "Generator option card: checkbox, label and a caption sample; checked turns the border intaglio.",
+      "html": "<div class=\"ds-sets\"><label class=\"ds-toggle\"><input type=\"checkbox\" checked><span>Mayúsculas<span class=\"s\">A B C</span></span></label><label class=\"ds-toggle\"><input type=\"checkbox\" checked><span>Dígitos<span class=\"s\">0 1 2</span></span></label><label class=\"ds-toggle\"><input type=\"checkbox\"><span>Símbolos<span class=\"s\">! # %</span></span></label></div>",
+      "css": ".ds-sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-family:var(--font-ui,'Atkinson Hyperlegible Next',system-ui,sans-serif);} .ds-toggle{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:1.5px solid var(--hairline,#cfd9d1);border-radius:8px;background:var(--surface,#fff);cursor:pointer;font-weight:600;color:var(--ink,#1c1f24);transition:border-color 160ms cubic-bezier(0.16,1,0.3,1);} .ds-toggle:hover,.ds-toggle:has(input:checked){border-color:var(--intaglio,#0f3b3a);} .ds-toggle input{width:18px;height:18px;accent-color:var(--intaglio,#0f3b3a);margin:0;flex:none;} .ds-toggle .s{display:block;font-weight:400;font-size:0.8125rem;color:var(--ink-soft,#4a544d);}"
     },
     {
       "name": "Guilloché Rosette",
@@ -519,29 +712,34 @@
   ],
   "narrative": {
     "northStar": "Papel de seguridad",
-    "overview": "GestorClaves is drawn as security printing: the cool green-grey stock of a banknote or a passport page, an intaglio-green plate, and a guilloché rosette that stands in for every password's strength. More entropy draws more lobes, strands and bands. The vault's health is one large rosette that closes as a seal only when every credential is healthy. While problems remain, every strand leaves an open sector at the top, so the seal stays visibly unclosed. This replaces the category default (dark sidebar, list, detail panel, and a green/amber/red strength bar).\n\nThe world is calm and dense, built for getting one credential out in seconds. White work surfaces sit on the paper ground behind a single 1px hairline. The dark intaglio plate holds the brand, navigation, and lock: the rail on desktop, the top and bottom bars on phone, and the left half of the unlock screen. Ornament is limited to two printing devices, the rosette and the microtext rule. Everything else is plain, legible, and tabular.\n\nAtkinson Hyperlegible carries the whole interface. Its Mono cut is kept for secrets and figures, so passwords, counts, scores and bits always read as data.",
+    "overview": "GestorClaves is drawn as security printing: the cool green-grey stock of a banknote or a passport page, an intaglio-green plate, and a guilloché rosette that stands in for every password's strength. More entropy draws more lobes, strands and bands. The vault's health is one large rosette that closes as a seal only when every credential is healthy. While problems remain, every strand leaves an open sector at the top, so the seal stays visibly unclosed. This replaces the category default (dark sidebar, list, detail panel, and a green/amber/red strength bar).\n\nThe world is calm and dense, built for getting one credential out in seconds. White work surfaces sit on the paper ground behind a single 1px hairline. The dark intaglio plate holds the brand, navigation, and lock: the rail on desktop, the top and bottom bars on phone, and the plate half of the login, register and recover screens. Ornament is limited to three printing devices: the rosette, the microtext rule, and the gold certificate frame around the recovery code. Everything else is plain, legible, and tabular.\n\nAtkinson Hyperlegible carries the whole interface. Its Mono cut is kept for secrets and figures, so passwords, counts, scores, bits and the recovery code always read as data.",
     "keyCharacteristics": [
       "Cool security-paper ground (never cream) with white hairlined work surfaces.",
       "Intaglio green is both the plate color and the single action color.",
-      "Burgundy means a critical problem (reused or weak) and gold means old. Neither is decoration.",
+      "Burgundy means a critical problem (reused or weak), a failed security event, or a destructive action; gold means old, or a notice. Neither is decoration.",
       "One shared rosette geometry at every size, from a 28px meter to a 360px unlock seal.",
       "Flat surfaces. Depth comes from paper versus surface versus plate, not shadows.",
-      "Desktop and phone are equal: the rail becomes a top bar plus a bottom nav."
+      "Desktop and phone are equal: the rail becomes a top bar plus a five-tab bottom nav."
     ],
     "rules": [
       {
         "name": "The Meaning-Only Ink Rule",
-        "body": "Burgundy and gold appear only where a password has a problem: strands, tags, filter counts, issue pills. A screen with a healthy vault shows neither, apart from the gold rosette ring.",
+        "body": "Burgundy and gold appear only where they mean something: a password problem (strands, tags, filter counts, issue pills, the Salud nav pill), a failed security event, a destructive action, or a notice. A screen with a healthy vault and nothing to warn about shows neither, apart from the gold rosette ring.",
         "section": "colors"
       },
       {
         "name": "The One Active Color Rule",
-        "body": "Open Row (active) is used for the expanded credential row and nothing else.",
+        "body": "Open Row (active) is used for an expanded row and nothing else.",
         "section": "colors"
       },
       {
         "name": "The Status-Never-By-Color-Alone Rule",
-        "body": "Every tone is paired with a word: a tag, a chip label, or a legend key. The health seal also carries problems in its shape, as the open sector at its top, so color is never the only signal.",
+        "body": "Every tone is paired with a word: a tag, a chip label, a legend key, a tally label, or a level name beside the meter. The health seal also carries problems in its shape, as the open sector at its top, so color is never the only signal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green-Is-Done Rule",
+        "body": "Confirmation Green confirms a finished action or a fully healthy vault. It never grades a password and never sits beside burgundy and gold as a traffic light.",
         "section": "colors"
       },
       {
@@ -555,6 +753,11 @@
         "section": "typography"
       },
       {
+        "name": "The Colored Secret Rule",
+        "body": "A revealed or generated password is set character by character: letters in ink, digits in steel, symbols in burgundy-ink, so a misread is caught before it is typed.",
+        "section": "typography"
+      },
+      {
         "name": "The Flat Paper Rule",
         "body": "Surfaces rest flat behind a 1px hairline. A shadow is allowed only for something newly placed over the list, and it is always soft and intaglio-tinted, never a hard offset.",
         "section": "elevation"
@@ -563,11 +766,12 @@
     "dos": [
       "**Do** draw every strength or health indicator with the shared rosette geometry and `rosetteFor()`, never a bar or a percentage ring.",
       "**Do** end every credential row with a visible Copiar button (at least 40px tall, 48px on phone) that confirms in place and announces through a live region.",
-      "**Do** set passwords, counts, scores and timers in Atkinson Hyperlegible Mono with tabular figures.",
-      "**Do** pair every burgundy or gold signal with a Spanish word (tag, chip label or legend key).",
+      "**Do** set passwords, counts, scores, timers and the recovery code in Atkinson Hyperlegible Mono with tabular figures.",
+      "**Do** pair every burgundy or gold signal with a Spanish word (tag, chip label, tally label or legend key).",
       "**Do** keep touch targets at 44px or more and keep the steel 2px focus outline (on-intaglio on the plate).",
-      "**Do** expand detail in place inside the row, tinted Open Row.",
+      "**Do** expand detail, edits, fixes and delete confirmations in place inside the row, tinted Open Row.",
       "**Do** keep healthy rows free of status pills, and write ages in full words.",
+      "**Do** build new pages from the shared page head, panels, form rows and alerts in the global stylesheet rather than restyling them per screen.",
       "**Do** use the shared ease-out `cubic-bezier(0.16, 1, 0.3, 1)`: 160ms for state, 120ms for press, 240 to 280ms for reveals. Collapse all of it under reduced motion."
     ],
     "donts": [
@@ -575,8 +779,9 @@
       "**Don't** dash rosette strands. Problems show as the seal's open sector, never as a broken line style.",
       "**Don't** warm the ground toward cream or beige. The paper stays a cool green-grey (#e9eee6).",
       "**Don't** use burgundy or gold decoratively, or set gold (#c9a227) as text.",
+      "**Don't** use Confirmation Green to grade strength.",
       "**Don't** put information in microtext, or shrink readable text below 0.75rem.",
-      "**Don't** mark unavailable navigation with opacity. Use on-intaglio-soft plus a visible \"Pronto\" label.",
+      "**Don't** mark unavailable navigation or disabled actions with opacity. Use on-intaglio-soft with a visible label on the plate, and Spent Intaglio for a disabled primary.",
       "**Don't** add hard offset shadows, or shadows on resting surfaces.",
       "**Don't** open a credential in a side panel or modal when it can expand in place.",
       "**Don't** use icon fonts or glyph characters as icons. Extend the authored 24px, 1.6-stroke set."
